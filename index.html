@@ -306,6 +306,44 @@
 <div id="errBox"></div>
 
 <script>
+// ===== VK BRIDGE =====
+let vkBridgeReady = false;
+
+if (typeof vkBridge !== 'undefined') {
+  vkBridge.send('VKWebAppInit')
+    .then(() => {
+      vkBridgeReady = true;
+      console.log('VK Bridge OK');
+    })
+    .catch(e => console.warn('VK Bridge init error:', e));
+}
+
+// Обёртка для сохранения с таймаутом (чтобы не вешало промис вне VK)
+async function vkSet(key, value) {
+  if (!vkBridgeReady) return false;
+  try {
+    await Promise.race([
+      vkBridge.send('VKWebAppStorageSet', { key, value }),
+      new Promise((_, rej) => setTimeout(() => rej('timeout'), 2000))
+    ]);
+    return true;
+  } catch (e) { return false; }
+}
+
+// Обёртка для загрузки
+async function vkGet(key) {
+  if (!vkBridgeReady) return null;
+  try {
+    const res = await Promise.race([
+      vkBridge.send('VKWebAppStorageGet', { keys: [key] }),
+      new Promise((_, rej) => setTimeout(() => rej('timeout'), 2000))
+    ]);
+    if (res.keys && res.keys[0] && res.keys[0].value) {
+      return res.keys[0].value;
+    }
+  } catch (e) {}
+  return null;
+}
 const ENABLE_SAVE = true;
 const MAXLVL = 25;
 
