@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Каменный век — добыча руды</title>
-<!-- VK Bridge -->
 <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
 <style>
   *{box-sizing:border-box;}
@@ -12,7 +11,6 @@
     font-family:'Georgia','Times New Roman',serif;color:#e8e8e8;user-select:none;
     -webkit-user-select:none;touch-action:none;}
   canvas{display:block;position:fixed;inset:0;cursor:crosshair;outline:none;}
-
   #hud{position:fixed;top:14px;left:14px;display:flex;gap:8px;flex-wrap:wrap;
     pointer-events:none;font-size:15px;letter-spacing:1px;text-shadow:1px 1px 0 #000;
     z-index:5;max-width:calc(100vw - 340px);}
@@ -21,7 +19,6 @@
     border-radius:3px;min-width:60px;height:30px;pointer-events:none;}
   .res.clickable{pointer-events:auto;cursor:pointer;background:rgba(60,40,20,.8);transition:background 0.2s;}
   .res.clickable:hover{background:rgba(90,60,30,.9);}
-  
   .icon{width:15px;height:15px;border-radius:2px;border:2px solid #161616;display:inline-block;flex:none;}
   .icon.stone{background:#8e8e8e;}
   .icon.deepStone{background:#3a3a3a;}
@@ -38,7 +35,6 @@
   .icon.gold{background:radial-gradient(circle at 35% 35%, #fff3b0 0%, #e8c050 55%, #8a6a08 100%);}
   .icon.hellStone{background:#5a1a0a;}
   .icon.magma{background:radial-gradient(circle at 35% 35%, #ff8040 0%, #d83018 55%, #601008 100%);}
-
   #topRight{position:fixed;top:14px;right:14px;display:flex;flex-direction:column;gap:8px;z-index:5;}
   #topRight button{background:#3d3d3d;color:#eaeaea;border:2px solid #161616;
     box-shadow:0 0 0 2px #6a6a6a;padding:11px 18px;font-family:inherit;font-size:15px;
@@ -57,7 +53,6 @@
   #muteBtn.muted::after{content:'';position:absolute;top:50%;left:18%;right:18%;
     height:3px;background:#ff4444;transform:translateY(-50%) rotate(-20deg);
     box-shadow:0 0 3px #000, 0 0 0 1px rgba(0,0,0,0.5);border-radius:1px;}
-
   #buffBars{position:fixed;top:140px;left:14px;display:flex;flex-direction:column;
     gap:6px;z-index:5;pointer-events:none;}
   .buff-bar{width:160px;height:22px;background:rgba(20,20,20,0.7);border:1px solid #333;
@@ -72,7 +67,6 @@
   .buff-text{position:absolute;inset:0;display:flex;align-items:center;
     justify-content:center;font-size:11px;font-weight:bold;color:#fff;
     text-shadow:1px 1px 2px #000;letter-spacing:1px;}
-
   #startOverlay{position:fixed;inset:0;z-index:40;background:rgba(10,10,10,.82);
     display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(3px);}
   #startOverlay.hidden{display:none;}
@@ -82,13 +76,11 @@
   .startSub{font-size:16px;letter-spacing:6px;color:#bdbdbd;animation:pulse 1.6s ease-in-out infinite;}
   @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
   .startHint{margin-top:34px;font-size:13px;letter-spacing:1.5px;color:#8f8f8f;line-height:1.9;}
-
   #modal, #tradeModal, #speedModal, #shopModal, #petModal, #npcModal, #artifactsModal{
     position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.62);
     display:flex;align-items:center;justify-content:center;backdrop-filter:blur(2px);}
   #modal.hidden, #tradeModal.hidden, #speedModal.hidden, #shopModal.hidden,
   #petModal.hidden, #npcModal.hidden, #artifactsModal.hidden{display:none;}
-
   .panel{width:380px;max-width:92vw;max-height:90vh;overflow-y:auto;background:#3a3a3a;
     border:3px solid #141414;box-shadow:0 0 0 3px #6d6d6d, 0 0 0 6px #141414, 0 18px 50px rgba(0,0,0,.8);
     padding:24px 28px 22px;text-align:center;position:relative;animation:pop .16s ease-out;}
@@ -119,7 +111,6 @@
     background:transparent;color:#a8a8a8;border:2px solid #4a4a4a;margin-top:8px;font-size:13px;}
   #closeModal:hover, #closeTrade:hover, #closeSpeed:hover, #closeShop:hover,
   #closePet:hover, #closeNPC:hover, #closeArtifacts:hover{background:#444;color:#e0e0e0;}
-
   .coinRow{display:flex;align-items:center;justify-content:center;gap:10px;
     font-size:20px;letter-spacing:1px;color:#f0f0f0;margin:2px 0 4px;text-shadow:1px 1px 0 #000;}
   .coinBig{width:20px;height:20px;border-radius:50%;
@@ -156,7 +147,6 @@
     margin:0;width:auto;transition:background .1s;min-width:60px;}
   .sellBtn:hover:not(:disabled){background:#656565;}
   .sellBtn:disabled{background:#2e2e2e;color:#5c5c5c;box-shadow:0 0 0 1px #3e3e3e;cursor:not-allowed;}
-
   .shopItem{background:rgba(0,0,0,.2);border:1px solid #2a2a2a;padding:10px;
     border-radius:4px;text-align:left;margin-bottom:6px;}
   .shopItem.owned{background:rgba(40,60,40,.3);border-color:#4a6a4a;opacity:.7;}
@@ -169,12 +159,10 @@
   .artRow{background:rgba(0,0,0,.2);border:1px solid #2a2a2a;padding:10px;
     border-radius:4px;text-align:left;margin-bottom:6px;font-size:14px;}
   .artRow h3{margin:0 0 4px;color:#f6e6a8;}
-
   #errBox{position:fixed;left:10px;bottom:10px;right:10px;z-index:99;
     background:rgba(120,20,20,.92);color:#fff;font-family:monospace;font-size:12px;
     padding:10px 14px;border-radius:4px;white-space:pre-wrap;display:none;
     max-height:40vh;overflow:auto;}
-
   #mobile-controls{position:fixed;inset:0;z-index:20;pointer-events:none;display:none;}
   @media (pointer: coarse){#mobile-controls{display:block;}}
   #joystick{position:absolute;bottom:30px;left:30px;width:130px;height:130px;
@@ -254,7 +242,7 @@
       E — взаимодействие (диалоги, магазины, переходы)<br>
       Shift (зажатый) — рывок (если куплены сапоги)<br><br>
       🕳️ ПОВЕРХНОСТЬ → ПЕЩЕРА: дыра с лестницей.<br>
-      🪵 ПЕЩЕРА → ШАХТА: деревянный люк.<br>
+      ПЕЩЕРА → ШАХТА: деревянный люк.<br>
       ✨ ШАХТА → АД: трещина со светом.
     </div>
   </div>
@@ -314,7 +302,9 @@
 <div id="errBox"></div>
 
 <script>
-// ======================== VK BRIDGE INIT ========================
+/* =========================================================
+   VK BRIDGE
+   ========================================================= */
 let vkBridgeReady = false;
 if (typeof vkBridge !== 'undefined') {
   vkBridge.send('VKWebAppInit').then(() => {
@@ -323,951 +313,1992 @@ if (typeof vkBridge !== 'undefined') {
   }).catch(err => console.warn('VK Bridge init error:', err));
 }
 
-// ======================== GAME CODE ========================
+/* =========================================================
+   CONSTANTS
+   ========================================================= */
 const ENABLE_SAVE = true;
 const MAXLVL = 25;
+const SWING_DURATION = 0.35;
 
 const errBox = document.getElementById('errBox');
 function showError(msg){ errBox.style.display='block'; errBox.textContent='ОШИБКА: '+msg; }
-window.addEventListener('error', e=> showError(e.message + '\n' + (e.filename||'') + ':' + e.lineno));
+window.addEventListener('error', e => showError(e.message + '\n' + (e.filename||'') + ':' + e.lineno));
 
+const clamp = (v,a,b) => v<a?a:(v>b?b:v);
+const lerp  = (a,b,t) => a+(b-a)*t;
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-const clamp=(v,a,b)=>v<a?a:(v>b?b:v);
-const lerp=(a,b,t)=>a+(b-a)*t;
 
-// ===== AUDIO (без изменений) =====
-let audioCtx=null, masterGain=null, ambientNodes=[], ambientTimer=null, currentAmbientLevel=-1, muted=false;
-
+/* =========================================================
+   AUDIO (упрощённо, но полностью рабочее)
+   ========================================================= */
+let audioCtx=null, masterGain=null, muted=false;
 function initAudio(){
   if(audioCtx){ if(audioCtx.state==='suspended') audioCtx.resume().catch(()=>{}); return; }
   try{
-    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-    masterGain=audioCtx.createGain();
-    masterGain.gain.value=muted?0:0.8;
+    audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = muted ? 0 : 0.8;
     masterGain.connect(audioCtx.destination);
-  }catch(e){audioCtx=null;}
+  }catch(e){ audioCtx = null; }
 }
 function toggleMute(){
-  muted=!muted;
-  document.getElementById('muteBtn').classList.toggle('muted',muted);
-  if(masterGain) masterGain.gain.setTargetAtTime(muted?0:0.8,audioCtx.currentTime,0.05);
+  muted = !muted;
+  document.getElementById('muteBtn').classList.toggle('muted', muted);
+  if(masterGain) masterGain.gain.setTargetAtTime(muted?0:0.8, audioCtx.currentTime, 0.05);
 }
-function stopAmbient(){
-  if(ambientTimer)clearTimeout(ambientTimer);
-  ambientTimer=null;
-  ambientNodes.forEach(n=>{try{if(n.stop)n.stop();n.disconnect();}catch(e){}});
-  ambientNodes=[];
-}
-function startAmbient(level){
-  if(!audioCtx)return;
-  if(currentAmbientLevel===level)return;
-  currentAmbientLevel=level;
-  stopAmbient();
-  const master=audioCtx.createGain();
-  master.gain.value=level===0?0.11:level===1?0.18:level===2?0.16:0.2;
-  master.connect(masterGain);
-  ambientNodes.push(master);
-  if(level===0){
-    const chirp=()=>{
-      if(currentAmbientLevel!==0)return;
-      const t=audioCtx.currentTime;
-      const osc=audioCtx.createOscillator(), g=audioCtx.createGain();
-      osc.type='sine';
-      osc.frequency.setValueAtTime(2000+Math.random()*1000,t);
-      osc.frequency.exponentialRampToValueAtTime(3000+Math.random()*1000,t+0.1);
-      g.gain.setValueAtTime(0,t);
-      g.gain.linearRampToValueAtTime(0.22,t+0.02);
-      g.gain.exponentialRampToValueAtTime(0.001,t+0.15);
-      osc.connect(g).connect(master);
-      osc.start(t);osc.stop(t+0.2);
-      ambientTimer=setTimeout(chirp,1500+Math.random()*4000);
-    };
-    ambientTimer=setTimeout(chirp,1000);
-    const wb=audioCtx.createBuffer(1,audioCtx.sampleRate*3,audioCtx.sampleRate);
-    const wd=wb.getChannelData(0);
-    for(let i=0;i<wd.length;i++)wd[i]=Math.random()*2-1;
-    const wind=audioCtx.createBufferSource();wind.buffer=wb;wind.loop=true;
-    const wf=audioCtx.createBiquadFilter();wf.type='bandpass';wf.frequency.value=450;wf.Q.value=0.6;
-    const wg=audioCtx.createGain();wg.gain.value=0.04;
-    const lfo=audioCtx.createOscillator();lfo.frequency.value=0.12;
-    const lfg=audioCtx.createGain();lfg.gain.value=250;
-    lfo.connect(lfg).connect(wf.frequency);
-    wind.connect(wf).connect(wg).connect(master);
-    wind.start();lfo.start();
-    ambientNodes.push(wind,lfo);
-  } else if(level===1){
-    const n=audioCtx.sampleRate*2, buf=audioCtx.createBuffer(1,n,audioCtx.sampleRate);
-    const d=buf.getChannelData(0);
-    for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
-    const noise=audioCtx.createBufferSource();noise.buffer=buf;noise.loop=true;
-    const filter=audioCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=150;filter.Q.value=1.5;
-    const lfo=audioCtx.createOscillator();lfo.frequency.value=0.1;
-    const lg=audioCtx.createGain();lg.gain.value=80;
-    lfo.connect(lg).connect(filter.frequency);
-    noise.connect(filter).connect(master);noise.start();lfo.start();
-    ambientNodes.push(noise,lfo);
-  } else if(level===2){
-    const n=audioCtx.sampleRate*2, buf=audioCtx.createBuffer(1,n,audioCtx.sampleRate);
-    const d=buf.getChannelData(0);
-    for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
-    const noise=audioCtx.createBufferSource();noise.buffer=buf;noise.loop=true;
-    const filter=audioCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=90;filter.Q.value=2;
-    const lfo=audioCtx.createOscillator();lfo.frequency.value=0.07;
-    const lg=audioCtx.createGain();lg.gain.value=40;
-    lfo.connect(lg).connect(filter.frequency);
-    noise.connect(filter).connect(master);noise.start();lfo.start();
-    ambientNodes.push(noise,lfo);
-    const drip=()=>{
-      if(currentAmbientLevel!==2)return;
-      const t=audioCtx.currentTime;
-      const osc=audioCtx.createOscillator(), g=audioCtx.createGain();
-      osc.type='sine';
-      osc.frequency.setValueAtTime(1200+Math.random()*600,t);
-      osc.frequency.exponentialRampToValueAtTime(400,t+0.15);
-      g.gain.setValueAtTime(0,t);
-      g.gain.linearRampToValueAtTime(0.06,t+0.005);
-      g.gain.exponentialRampToValueAtTime(0.001,t+0.25);
-      osc.connect(g).connect(master);
-      osc.start(t);osc.stop(t+0.3);
-      ambientTimer=setTimeout(drip,2000+Math.random()*5000);
-    };
-    ambientTimer=setTimeout(drip,1500);
-  } else {
-    const n=audioCtx.sampleRate*2, buf=audioCtx.createBuffer(1,n,audioCtx.sampleRate);
-    const d=buf.getChannelData(0);
-    for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
-    const noise=audioCtx.createBufferSource();noise.buffer=buf;noise.loop=true;
-    const filter=audioCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=120;filter.Q.value=2;
-    const noiseGain=audioCtx.createGain();noiseGain.gain.value=0.6;
-    noise.connect(filter).connect(noiseGain).connect(master);noise.start();
-    ambientNodes.push(noise);
-    const rumble=audioCtx.createOscillator();rumble.type='sawtooth';rumble.frequency.value=40;
-    const rumbleGain=audioCtx.createGain();rumbleGain.gain.value=0.05;
-    rumble.connect(rumbleGain).connect(master);rumble.start();
-    ambientNodes.push(rumble);
-  }
-}
-
-function playHitSound(type){
-  if(!audioCtx)return;
-  const t=audioCtx.currentTime;
-  const baseFreq=140+Math.random()*40;
-  const n=Math.floor(audioCtx.sampleRate*0.05);
-  const buf=audioCtx.createBuffer(1,n,audioCtx.sampleRate);
-  const d=buf.getChannelData(0);
-  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
-  const noise=audioCtx.createBufferSource();noise.buffer=buf;
-  const nf=audioCtx.createBiquadFilter();nf.type='bandpass';nf.frequency.value=900;nf.Q.value=1.1;
-  const ng=audioCtx.createGain();
-  ng.gain.setValueAtTime(0.2,t);ng.gain.exponentialRampToValueAtTime(0.001,t+0.06);
+function playHitSound(){
+  if(!audioCtx) return;
+  const t = audioCtx.currentTime;
+  const n = Math.floor(audioCtx.sampleRate * 0.05);
+  const buf = audioCtx.createBuffer(1, n, audioCtx.sampleRate);
+  const d = buf.getChannelData(0);
+  for(let i=0;i<n;i++) d[i] = (Math.random()*2-1)*Math.pow(1-i/n,2);
+  const noise = audioCtx.createBufferSource(); noise.buffer = buf;
+  const nf = audioCtx.createBiquadFilter(); nf.type='bandpass'; nf.frequency.value=900; nf.Q.value=1.1;
+  const ng = audioCtx.createGain();
+  ng.gain.setValueAtTime(0.15, t);
+  ng.gain.exponentialRampToValueAtTime(0.001, t+0.06);
   noise.connect(nf).connect(ng).connect(masterGain);
-  noise.start(t);noise.stop(t+0.06);
-  const osc=audioCtx.createOscillator(), og=audioCtx.createGain();
-  osc.type='triangle';
-  osc.frequency.setValueAtTime(baseFreq,t);
-  osc.frequency.exponentialRampToValueAtTime(baseFreq*0.45,t+0.05);
-  og.gain.setValueAtTime(0.22,t);og.gain.exponentialRampToValueAtTime(0.001,t+0.09);
-  osc.connect(og).connect(masterGain);
-  osc.start(t);osc.stop(t+0.1);
-
-  if(type==='golden'){
-    [880,1320].forEach((f,i)=>{
-      const off=i*0.04;
-      const osc2=audioCtx.createOscillator(), g2=audioCtx.createGain();
-      osc2.type='sine';osc2.frequency.value=f;
-      g2.gain.setValueAtTime(0,t+off);
-      g2.gain.linearRampToValueAtTime(0.08,t+off+0.005);
-      g2.gain.exponentialRampToValueAtTime(0.001,t+off+0.2);
-      osc2.connect(g2).connect(masterGain);
-      osc2.start(t+off);osc2.stop(t+off+0.22);
-    });
-  }
+  noise.start(t); noise.stop(t+0.06);
 }
-
 function playBreakSound(){
-  if(!audioCtx)return;
-  const t=audioCtx.currentTime;
+  if(!audioCtx) return;
+  const t = audioCtx.currentTime;
   for(let k=0;k<3;k++){
-    const off=k*0.045;
-    const n=Math.floor(audioCtx.sampleRate*0.09);
-    const buf=audioCtx.createBuffer(1,n,audioCtx.sampleRate);
-    const d=buf.getChannelData(0);
-    for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,1.6);
-    const noise=audioCtx.createBufferSource();noise.buffer=buf;
-    const f=audioCtx.createBiquadFilter();f.type='lowpass';f.frequency.value=1400-k*200;
-    const g=audioCtx.createGain();
-    g.gain.setValueAtTime(0.2-k*0.04,t+off);
-    g.gain.exponentialRampToValueAtTime(0.001,t+off+0.12);
+    const off = k*0.045;
+    const n = Math.floor(audioCtx.sampleRate * 0.09);
+    const buf = audioCtx.createBuffer(1, n, audioCtx.sampleRate);
+    const d = buf.getChannelData(0);
+    for(let i=0;i<n;i++) d[i] = (Math.random()*2-1)*Math.pow(1-i/n,1.6);
+    const noise = audioCtx.createBufferSource(); noise.buffer = buf;
+    const f = audioCtx.createBiquadFilter(); f.type='lowpass'; f.frequency.value = 1400-k*200;
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.15-k*0.03, t+off);
+    g.gain.exponentialRampToValueAtTime(0.001, t+off+0.12);
     noise.connect(f).connect(g).connect(masterGain);
-    noise.start(t+off);noise.stop(t+off+0.13);
+    noise.start(t+off); noise.stop(t+off+0.13);
   }
-  const osc=audioCtx.createOscillator(), og=audioCtx.createGain();
-  osc.type='triangle';
-  osc.frequency.setValueAtTime(120,t);
-  osc.frequency.exponentialRampToValueAtTime(48,t+0.25);
-  og.gain.setValueAtTime(0.22,t);og.gain.exponentialRampToValueAtTime(0.001,t+0.32);
-  osc.connect(og).connect(masterGain);
-  osc.start(t);osc.stop(t+0.33);
 }
-
 function playBlockedSound(){
-  if(!audioCtx)return;
-  const t=audioCtx.currentTime;
-  const osc=audioCtx.createOscillator(), g=audioCtx.createGain();
+  if(!audioCtx) return;
+  const t = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
   osc.type='square';
-  osc.frequency.setValueAtTime(190,t);
-  osc.frequency.exponentialRampToValueAtTime(90,t+0.11);
-  g.gain.setValueAtTime(0.08,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.14);
+  osc.frequency.setValueAtTime(190, t);
+  osc.frequency.exponentialRampToValueAtTime(90, t+0.11);
+  g.gain.setValueAtTime(0.08, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t+0.14);
   osc.connect(g).connect(masterGain);
-  osc.start(t);osc.stop(t+0.15);
+  osc.start(t); osc.stop(t+0.15);
 }
-
 function playCoinSound(){
-  if(!audioCtx)return;
-  const t=audioCtx.currentTime;
+  if(!audioCtx) return;
+  const t = audioCtx.currentTime;
   [880,1100,1320].forEach((f,i)=>{
-    const off=i*0.04;
-    const osc=audioCtx.createOscillator(), g=audioCtx.createGain();
-    osc.type='sine';osc.frequency.value=f;
-    g.gain.setValueAtTime(0,t+off);
-    g.gain.linearRampToValueAtTime(0.08,t+off+0.005);
-    g.gain.exponentialRampToValueAtTime(0.001,t+off+0.15);
+    const off = i*0.04;
+    const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type='sine'; osc.frequency.value = f;
+    g.gain.setValueAtTime(0, t+off);
+    g.gain.linearRampToValueAtTime(0.08, t+off+0.005);
+    g.gain.exponentialRampToValueAtTime(0.001, t+off+0.15);
     osc.connect(g).connect(masterGain);
-    osc.start(t+off);osc.stop(t+off+0.16);
+    osc.start(t+off); osc.stop(t+off+0.16);
   });
 }
-
 function playUpgradeSound(){
-  if(!audioCtx)return;
-  const t=audioCtx.currentTime;
+  if(!audioCtx) return;
+  const t = audioCtx.currentTime;
   [523,659,784,1046].forEach((f,i)=>{
-    const off=i*0.06;
-    const osc=audioCtx.createOscillator(), g=audioCtx.createGain();
-    osc.type='triangle';osc.frequency.value=f;
-    g.gain.setValueAtTime(0,t+off);
-    g.gain.linearRampToValueAtTime(0.12,t+off+0.01);
-    g.gain.exponentialRampToValueAtTime(0.001,t+off+0.22);
+    const off = i*0.06;
+    const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type='triangle'; osc.frequency.value = f;
+    g.gain.setValueAtTime(0, t+off);
+    g.gain.linearRampToValueAtTime(0.12, t+off+0.01);
+    g.gain.exponentialRampToValueAtTime(0.001, t+off+0.22);
     osc.connect(g).connect(masterGain);
-    osc.start(t+off);osc.stop(t+off+0.23);
+    osc.start(t+off); osc.stop(t+off+0.23);
   });
 }
 
-function playPortalWhisperSound(){
-  if(!audioCtx)return;
-  const t=audioCtx.currentTime;
-  for(let i=0;i<2;i++){
-    const osc=audioCtx.createOscillator(), g=audioCtx.createGain();
-    osc.type='sine';
-    osc.frequency.setValueAtTime(150+i*10,t);
-    osc.frequency.exponentialRampToValueAtTime(80+i*5,t+1.5);
-    g.gain.setValueAtTime(0,t);
-    g.gain.linearRampToValueAtTime(0.04,t+0.3);
-    g.gain.exponentialRampToValueAtTime(0.001,t+1.8);
-    osc.connect(g).connect(masterGain);
-    osc.start(t);osc.stop(t+2);
-  }
-}
-
-// ===== CANVAS =====
-const canvas=document.getElementById('game');
-const ctx=canvas.getContext('2d');
+/* =========================================================
+   CANVAS
+   ========================================================= */
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
 let W=0,H=0,dpr=1;
-const lightCanvas=document.createElement('canvas');
-const lctx=lightCanvas.getContext('2d');
-
 function resize(){
-  dpr=Math.min(2,window.devicePixelRatio||1);
-  W=window.innerWidth||800; H=window.innerHeight||600;
-  canvas.width=Math.floor(W*dpr); canvas.height=Math.floor(H*dpr);
-  canvas.style.width=W+'px'; canvas.style.height=H+'px';
+  dpr = Math.min(2, window.devicePixelRatio||1);
+  W = window.innerWidth||800; H = window.innerHeight||600;
+  canvas.width = Math.floor(W*dpr); canvas.height = Math.floor(H*dpr);
+  canvas.style.width = W+'px'; canvas.style.height = H+'px';
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  lightCanvas.width=canvas.width; lightCanvas.height=canvas.height;
 }
-window.addEventListener('resize',resize);
+window.addEventListener('resize', resize);
 
-// ===== WORLD ===== (сокращённо, без изменений)
-const world={w:2600,h:2000};
-const player={x:world.w/2,y:world.h/2,face:1,walkPhase:0,moving:false,baseSpeed:185,speed:185};
-const cam={x:player.x,y:player.y};
-let cameraShake=0;
+/* =========================================================
+   WORLD DATA
+   ========================================================= */
+const world = { w:2600, h:2000 };
+const player = { x:world.w/2, y:world.h/2, face:1, walkPhase:0, moving:false, baseSpeed:185 };
+const cam = { x:player.x, y:player.y };
+let cameraShake = 0;
 
-let currentLevel=0;
-let rocks=[], chests=[];
-const surfaceRocks=[], surfaceChests=[];
-const undergroundRocks=[], undergroundChests=[];
-const caveRocks=[], caveChests=[];
-const hellRocks=[], hellChests=[];
-const torches=[], caveMushrooms=[], hellCrystals=[];
-let undergroundGenerated=false, caveGenerated=false, hellGenerated=false;
+let currentLevel = 0;
+let rocks = [], chests = [];
+const surfaceRocks = [], surfaceChests = [];
+const undergroundRocks = [], undergroundChests = [];
+const caveRocks = [], caveChests = [];
+const hellRocks = [], hellChests = [];
 
-const questState={oldMan:false,chiefMiner:false,hermit:false,fireMan:false};
-const SANDSTONE_COLORS={light:'#b8a590',base:'#9e8a72',dark:'#7a6a56'};
-const CAVE_COLORS={light:'#555555',base:'#3a3a3a',dark:'#1a1a1a'};
-const HELL_COLORS={light:'#5a2a1a',base:'#3a1a0a',dark:'#180500'};
+const portal  = { x: world.w/2, y: world.h/2 - 320, talkRadius: 110 };
+const hatch   = { x: world.w/2, y: world.h/2 + 400, talkRadius: 110 };
+const crack   = { x: world.w/2, y: world.h/2 - 420, talkRadius: 110 };
+const merchant = { x: world.w/2 - 250, y: world.h/2 + 40, talkRadius: 100 };
+const amuletShop = { x: world.w/2 + 150, y: world.h/2 + 40, talkRadius: 100 };
+const oldMan     = { x: world.w/2 - 300, y: world.h/2 - 200, talkRadius: 100 };
+const chiefMiner = { x: world.w/2 - 300, y: world.h/2 - 200, talkRadius: 100 };
+const hermit     = { x: world.w/2 - 300, y: world.h/2 - 200, talkRadius: 100 };
+const fireMan    = { x: world.w/2 - 300, y: world.h/2 - 200, talkRadius: 100 };
 
-const portal={x:world.w/2,y:world.h/2-320,talkRadius:110};
-const hatch={x:world.w/2,y:world.h/2+400,talkRadius:110};
-const crack={x:world.w/2,y:world.h/2-420,talkRadius:110};
-const merchant={x:world.w/2-250,y:world.h/2+40,talkRadius:100};
-const amuletShop={x:world.w/2+150,y:world.h/2+40,talkRadius:100};
-const oldMan={x:world.w/2-300,y:world.h/2-200,talkRadius:100};
-const chiefMiner={x:world.w/2-300,y:world.h/2-200,talkRadius:100};
-const hermit={x:world.w/2-300,y:world.h/2-200,talkRadius:100};
-const fireMan={x:world.w/2-300,y:world.h/2-200,talkRadius:100};
-
-const inv={stone:0,coal:0,iron:0,ruby:0,diamond:0,sandstone:0,sapphire:0,emerald:0,
-  deepStone:0,obsidian:0,amethyst:0,gold:0,hellStone:0,magma:0,
-  coins:0,ring:0,boots:0,necklace:0,prism:0,lootCharm:0,
-  coinCharm:0,berserkCharm:0,speedCharm:0};
-const pick={level:1};
-
-const petState={level:0,x:player.x,y:player.y};
-const PET_COSTS=[
+const inv = {
+  stone:0, coal:0, iron:0, ruby:0, diamond:0,
+  sandstone:0, sapphire:0, emerald:0, deepStone:0, obsidian:0,
+  amethyst:0, gold:0, hellStone:0, magma:0,
+  coins:0, ring:0, boots:0, necklace:0, prism:0,
+  lootCharm:0, coinCharm:0, berserkCharm:0, speedCharm:0
+};
+const pick = { level:1 };
+const petState = { level:0, x:player.x, y:player.y };
+const PET_COSTS = [
   {coins:15,stone:5},{coins:25,coal:5},{coins:50,iron:5},{coins:100,ruby:5},{coins:200,diamond:5},
   {coins:40,sandstone:10},{coins:80,iron:10},{coins:125,sapphire:10},{coins:275,diamond:10},{coins:500,emerald:10}
 ];
-let sprintTimer=0, sprintCooldown=0;
-const activeBuffs={walk:0,pick:0,dmg:0};
-const MAX_BUFFS={walk:20,pick:15,dmg:25};
-const SPEED_UPGRADES=[{pct:2,cost:20},{pct:3,cost:50},{pct:4,cost:100},{pct:5,cost:180},{pct:6,cost:300}];
-const speedState={level:0};
-const transition={phase:'none',alpha:0,targetLevel:0,fromLevel:0};
-const screenTexts=[];
-const footprints=[];
-const sellSelections={};
+const SPEED_UPGRADES = [
+  {pct:2, cost:20},{pct:3, cost:50},{pct:4, cost:100},{pct:5, cost:180},{pct:6, cost:300}
+];
+const speedState = { level:0 };
+const questState = { oldMan:false, chiefMiner:false, hermit:false, fireMan:false };
 
-const RES_NAMES={stone:'камня',coal:'угля',iron:'железа',ruby:'рубинов',diamond:'алмазов',
-  sandstone:'песчаника',sapphire:'сапфиров',emerald:'изумрудов',
-  deepStone:'глубинного камня',obsidian:'обсидиана',amethyst:'аметистов',
-  hellStone:'адского камня',gold:'золота',magma:'магматита'};
+const transition = { phase:'none', alpha:0, targetLevel:0, fromLevel:0, t:0 };
+const screenTexts = [], floatTexts = [], particles = [], footprints = [];
 
-// ... (функции spawnScreenText, currentSpeedBonus, getPetWalkBonus, getPetMiningBonus,
-//      getPickDamage, getPickTargetSpeed, pickDuration, costFor, SHOPS, PRICES,
-//      ROCK_DEF, getRockBaseColors, sizeCategory, rockHP, makeRock, makeChest,
-//      generateWalls, generateSurfaceRocks, generateUndergroundRocks,
-//      generateCaveRocks, generateHellRocks, groundPatches, particles, saveGame,
-//      loadGame, input handlers, handleInteract, swing, doHit, openChest,
-//      destroyRock, tryEnterPortal/Hatch/Crack, switchLevel, checkCollisions,
-//      update, updateBuffUI, drawGround, drawDecor, drawWall, drawChest,
-//      drawRock (восстановленная), drawPlayer, drawPet, drawTorch, drawPortal,
-//      drawHatch, drawCrack, drawMerchant, drawShop, drawOldMan, drawChiefMiner,
-//      drawHermit, drawFireMan, drawParticles, drawFloatTexts, drawScreenTexts,
-//      drawFootprints, drawLighting, render, gameLoop) — все эти функции
-//      остаются из оригинального кода, кроме drawRock, которую я восстановил ниже.
+const RES_NAMES = {
+  stone:'камня', coal:'угля', iron:'железа', ruby:'рубинов', diamond:'алмазов',
+  sandstone:'песчаника', sapphire:'сапфиров', emerald:'изумрудов',
+  deepStone:'глубинного камня', obsidian:'обсидиана', amethyst:'аметистов',
+  hellStone:'адского камня', gold:'золота', magma:'магматита',
+  coins:'монет'
+};
 
-// ===== ВОССТАНОВЛЕННАЯ ФУНКЦИЯ drawRock (окончание) =====
-function drawRock(r){
-  if(r.dead){
-    if(r.debris){
-      const bc=getRockBaseColors(r.type,r.level);
-      for(const d of r.debris){
-        ctx.save(); ctx.translate(r.x+d.x,r.y+d.y); ctx.rotate(d.rot);
-        ctx.beginPath(); ctx.ellipse(0,0,d.size,d.size*0.7,0,0,Math.PI*2);
-        ctx.fillStyle=bc.dark||bc.base; ctx.fill();
-        ctx.strokeStyle='rgba(0,0,0,0.55)'; ctx.lineWidth=1.5; ctx.stroke();
-        ctx.restore();
-      }
-    }
-    return;
-  }
-  const def=ROCK_DEF[r.type];
-  const baseCol=getRockBaseColors(r.type,r.level);
-  let requiredLvl=def.reqLvl;
-  if(r.isBoss && r.level===1)requiredLvl=13;
-  if(r.isBoss && r.level===3)requiredLvl=23;
-  const locked=requiredLvl>pick.level;
-  const shakeX=r.shake>0?Math.sin(performance.now()/16)*r.shake:0;
+const ROCK_COLORS = {
+  stone:{light:'#a8a8a8',base:'#888888',dark:'#505050'},
+  coal:{light:'#404040',base:'#202020',dark:'#080808'},
+  iron:{light:'#d0d0d0',base:'#a0a0a0',dark:'#606060'},
+  ruby:{light:'#e07070',base:'#b03030',dark:'#601010'},
+  diamond:{light:'#e0f0f8',base:'#a8d0e0',dark:'#6090a0'},
+  sandstone:{light:'#c8b8a0',base:'#a09080',dark:'#706050'},
+  sapphire:{light:'#7090e0',base:'#3050b0',dark:'#101870'},
+  emerald:{light:'#80e090',base:'#30a050',dark:'#106020'},
+  deepStone:{light:'#505050',base:'#303030',dark:'#181818'},
+  obsidian:{light:'#301840',base:'#100818',dark:'#000000'},
+  amethyst:{light:'#d0a0e8',base:'#8040b0',dark:'#301050'},
+  gold:{light:'#f8e080',base:'#d0a830',dark:'#806810'},
+  hellStone:{light:'#a05030',base:'#702818',dark:'#300808'},
+  magma:{light:'#ff8040',base:'#d03018',dark:'#601008'},
+  golden:{light:'#ffe080',base:'#d0a830',dark:'#806810'}
+};
 
-  if(RARE_TYPES.includes(r.type) && !locked){
-    const pulse=0.5+0.5*Math.sin(performance.now()/600 + r.glint);
-    ctx.save();
-    ctx.translate(r.x+shakeX,r.y);
-    ctx.globalAlpha=0.15+0.18*pulse;
-    const gc=hitColor(r.type);
-    const glowGrad=ctx.createRadialGradient(0,0,r.r*0.5,0,0,r.r*1.5);
-    glowGrad.addColorStop(0,gc);
-    glowGrad.addColorStop(1,'rgba(0,0,0,0)');
-    ctx.fillStyle=glowGrad;
-    ctx.beginPath(); ctx.arc(0,0,r.r*1.5,0,Math.PI*2); ctx.fill();
-    ctx.restore();
-  }
+const RARE_TYPES = ['ruby','diamond','sapphire','emerald','golden','obsidian','amethyst','gold','magma'];
 
-  ctx.save();
-  ctx.translate(r.x+shakeX,r.y);
+const ROCK_DEF = {
+  stone:     {hp:3,  reqLvl:1,  dot:null},
+  coal:      {hp:4,  reqLvl:2,  dot:'#0e0e0e'},
+  iron:      {hp:6,  reqLvl:3,  dot:'#c8c8c8'},
+  ruby:      {hp:10, reqLvl:5,  dot:'#c04040'},
+  diamond:   {hp:15, reqLvl:8,  dot:'#d0eef8'},
+  golden:    {hp:20, reqLvl:10, dot:'#ffd860'},
+  sandstone: {hp:5,  reqLvl:4,  dot:null},
+  sapphire:  {hp:12, reqLvl:8,  dot:'#4060c0'},
+  deepStone: {hp:20, reqLvl:10, dot:null},
+  emerald:   {hp:25, reqLvl:12, dot:'#30a050'},
+  obsidian:  {hp:30, reqLvl:15, dot:'#301840'},
+  amethyst:  {hp:35, reqLvl:18, dot:'#a060d0'},
+  hellStone: {hp:40, reqLvl:20, dot:null},
+  gold:      {hp:45, reqLvl:22, dot:'#f0c040'},
+  magma:     {hp:50, reqLvl:24, dot:'#ff6020'}
+};
 
+const PRICES = {
+  stone:1, coal:3, iron:8, ruby:15, diamond:25,
+  sandstone:5, sapphire:30, emerald:50,
+  deepStone:15, obsidian:60, amethyst:80,
+  gold:100, hellStone:120, magma:150
+};
+
+const SURFACE_TRADE_ORDER = ['stone','coal','iron','ruby','diamond'];
+const UNDERGROUND_TRADE_ORDER = ['stone','coal','iron','sandstone','sapphire','diamond'];
+const CAVE_TRADE_ORDER = ['deepStone','obsidian','diamond','emerald','amethyst'];
+const HELL_TRADE_ORDER = ['hellStone','magma','gold','obsidian','diamond'];
+
+const SHOPS = [
+  {id:'boots',       name:'Сапоги бегуна',       desc:'Разблокирует рывок на Shift', cost:{coins:100, iron:5}},
+  {id:'ring',        name:'Кольцо силы',         desc:'+25% урона киркой',            cost:{coins:150, ruby:3}},
+  {id:'necklace',    name:'Ожерелье удачи',      desc:'+20% шанс доп. руды',          cost:{coins:200, ruby:5}},
+  {id:'prism',       name:'Призма',              desc:'+20% скорость добычи',         cost:{coins:250, diamond:2}},
+  {id:'lootCharm',   name:'Талисман добычи',     desc:'+15% шанс доп. ресурса',       cost:{coins:300, sapphire:5}},
+  {id:'coinCharm',   name:'Монетный талисман',   desc:'+25% монет за продажу',        cost:{coins:400, emerald:3}},
+  {id:'berserkCharm',name:'Ярость берсерка',     desc:'+50% урона киркой',            cost:{coins:600, diamond:5}},
+  {id:'speedCharm',  name:'Талисман скорости',   desc:'+15% скорость передвижения',   cost:{coins:500, emerald:2}}
+];
+
+const NPC_QUESTS = {
+  oldMan:     {name:'Старик',        desc:'Принеси 10 камня для моего дома.', cost:{stone:10},   reward:{coins:50}},
+  chiefMiner: {name:'Бригадир',      desc:'Нужно 15 угля для печей.',          cost:{coal:15},    reward:{coins:100}},
+  hermit:     {name:'Отшельник',     desc:'Найди для меня 5 рубинов.',         cost:{ruby:5},     reward:{coins:200}},
+  fireMan:    {name:'Огненный человек', desc:'Принеси 10 обсидиана.',          cost:{obsidian:10},reward:{coins:500}}
+};
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+function hitColor(type){
+  const c = {
+    ruby:'rgba(255,100,100,0.8)', diamond:'rgba(200,240,255,0.8)',
+    sapphire:'rgba(120,160,255,0.8)', emerald:'rgba(120,255,160,0.8)',
+    golden:'rgba(255,220,100,0.8)', obsidian:'rgba(180,100,255,0.8)',
+    amethyst:'rgba(220,160,255,0.8)', gold:'rgba(255,220,100,0.8)',
+    magma:'rgba(255,120,60,0.8)'
+  };
+  return c[type] || 'rgba(255,255,255,0.6)';
+}
+function getRockBaseColors(type, bossTier){
+  if(bossTier === 2) return {light:'#c090e0', base:'#8040b0', dark:'#402060'};
+  if(bossTier === 3) return {light:'#e08060', base:'#a04020', dark:'#601008'};
+  return ROCK_COLORS[type] || {light:'#a8a8a8', base:'#888888', dark:'#505050'};
+}
+function getRockReqLvl(r){
+  const def = ROCK_DEF[r.type];
+  let req = def.reqLvl;
   if(r.isBoss){
-    const pulse=0.5+0.5*Math.sin(performance.now()/350);
-    ctx.save(); ctx.globalAlpha=0.2+0.2*pulse;
-    const gg=ctx.createRadialGradient(0,0,r.r*0.3,0,0,r.r*1.6);
-    gg.addColorStop(0,r.level===2?'rgba(180,100,255,0.8)':r.level===3?'rgba(255,80,20,0.8)':'rgba(255,200,100,0.8)');
-    gg.addColorStop(1,'rgba(255,200,100,0)');
-    ctx.fillStyle=gg;
-    ctx.beginPath(); ctx.arc(0,0,r.r*1.6,0,Math.PI*2); ctx.fill();
-    ctx.restore();
+    if(r.bossTier === 1) req = 13;
+    else if(r.bossTier === 2) req = 18;
+    else if(r.bossTier === 3) req = 23;
   }
+  return req;
+}
+function getTradeOrder(){
+  return currentLevel === 0 ? SURFACE_TRADE_ORDER
+       : currentLevel === 1 ? UNDERGROUND_TRADE_ORDER
+       : currentLevel === 2 ? CAVE_TRADE_ORDER
+       : HELL_TRADE_ORDER;
+}
+function currentSpeedBonus(){
+  let b = 0;
+  for(let i=0;i<speedState.level && i<SPEED_UPGRADES.length;i++) b += SPEED_UPGRADES[i].pct;
+  return b;
+}
+function getPetWalkBonus(){ return petState.level * 0.02; }
+function getPetMiningBonus(){ return petState.level * 0.03; }
 
-  ctx.fillStyle='rgba(0,0,0,0.10)';
-  ctx.beginPath(); ctx.ellipse(0,r.r*0.52,r.r*0.98,r.r*0.34,0,0,Math.PI*2); ctx.fill();
+function getPickDamage(){
+  let dmg = 1 + pick.level * 0.2;
+  if(inv.ring) dmg *= 1.25;
+  if(inv.berserkCharm) dmg *= 1.5;
+  return dmg;
+}
+function getPickTargetSpeed(){
+  let sp = 1 + pick.level * 0.15;
+  if(inv.prism) sp *= 1.2;
+  sp *= (1 + getPetMiningBonus());
+  return sp;
+}
+function pickDuration(){ return SWING_DURATION / getPickTargetSpeed(); }
 
-  const s=r.shape;
-  ctx.beginPath(); ctx.moveTo(s[0][0],s[0][1]);
-  for(let i=1;i<s.length;i++)ctx.lineTo(s[i][0],s[i][1]);
-  ctx.closePath();
-  const grd=ctx.createLinearGradient(-r.r*0.7,-r.r*0.7,r.r*0.7,r.r*0.7);
-  grd.addColorStop(0,baseCol.light);
-  grd.addColorStop(0.55,baseCol.base);
-  grd.addColorStop(1,baseCol.dark);
-  ctx.fillStyle=grd; ctx.fill();
-
-  ctx.save(); ctx.clip();
-  const hl=ctx.createRadialGradient(-r.r*0.32,-r.r*0.5,1,-r.r*0.32,-r.r*0.5,r.r*0.72);
-  hl.addColorStop(0,'rgba(255,255,255,0.22)');
-  hl.addColorStop(1,'rgba(255,255,255,0)');
-  ctx.fillStyle=hl; ctx.fillRect(-r.r*1.3,-r.r*1.3,r.r*2.6,r.r*2.6);
-  ctx.restore();
-
-  ctx.save(); ctx.clip();
-  ctx.fillStyle='rgba(0,0,0,0.16)';
-  ctx.beginPath(); ctx.ellipse(0,r.r*0.55,r.r*1.1,r.r*0.6,0,0,Math.PI*2); ctx.fill();
-  ctx.restore();
-
-  ctx.beginPath(); ctx.moveTo(s[0][0],s[0][1]);
-  for(let i=1;i<s.length;i++)ctx.lineTo(s[i][0],s[i][1]);
-  ctx.closePath();
-  ctx.strokeStyle='rgba(30,30,30,0.55)'; ctx.lineWidth=3.5; ctx.lineJoin='round'; ctx.stroke();
-  ctx.strokeStyle='#1e1e1e'; ctx.lineWidth=2; ctx.stroke();
-
-  if(def.dot){
-    if(r.specStyle==='star'){
-      for(const sp of r.specs){
-        ctx.save(); ctx.translate(sp.x,sp.y);
-        const s2=sp.s;
-        ctx.beginPath();
-        ctx.moveTo(0,-s2); ctx.quadraticCurveTo(0,0,s2,0);
-        ctx.quadraticCurveTo(0,0,0,s2); ctx.quadraticCurveTo(0,0,-s2,0);
-        ctx.quadraticCurveTo(0,0,0,-s2); ctx.closePath();
-        ctx.fillStyle=def.dot; ctx.fill();
-        ctx.strokeStyle='rgba(120,160,180,0.55)'; ctx.lineWidth=0.8; ctx.stroke();
-        ctx.restore();
-      }
-    } else {
-      for(const sp of r.specs){
-        ctx.save(); ctx.translate(sp.x,sp.y); ctx.rotate(sp.rot);
-        ctx.beginPath();
-        ctx.moveTo(-sp.s,-sp.s*0.8); ctx.lineTo(sp.s*0.9,-sp.s);
-        ctx.lineTo(sp.s,sp.s*0.8); ctx.lineTo(-sp.s*0.9,sp.s);
-        ctx.closePath();
-        ctx.fillStyle=def.dot; ctx.fill();
-        ctx.strokeStyle='rgba(0,0,0,0.35)'; ctx.lineWidth=0.8; ctx.stroke();
-        ctx.restore();
-      }
-    }
-    if(RARE_TYPES.includes(r.type)){
-      r.glint+=0.02;
-      const gx=Math.cos(r.glint)*r.r*0.32;
-      const gy=Math.sin(r.glint*0.7)*r.r*0.22-r.r*0.15;
-      const gAlpha=0.25+0.2*Math.sin(r.glint*1.7);
-      ctx.globalAlpha=Math.max(0,gAlpha);
-      const gg=ctx.createRadialGradient(gx,gy,0,gx,gy,r.r*0.28);
-      let glc='rgba(255,255,255,0)';
-      if(r.type==='ruby')glc='rgba(255,180,180,0.9)';
-      else if(r.type==='diamond')glc='rgba(240,250,255,0.95)';
-      else if(r.type==='sapphire')glc='rgba(180,200,255,0.9)';
-      else if(r.type==='emerald')glc='rgba(180,255,200,0.9)';
-      else if(r.type==='golden')glc='rgba(255,240,150,0.95)';
-      else if(r.type==='obsidian')glc='rgba(180,100,255,0.9)';
-      else if(r.type==='amethyst')glc='rgba(220,160,255,0.95)';
-      else if(r.type==='gold')glc='rgba(255,220,120,0.95)';
-      else if(r.type==='magma')glc='rgba(255,140,80,0.95)';
-      gg.addColorStop(0,glc);
-      gg.addColorStop(1,'rgba(255,255,255,0)');
-      ctx.fillStyle=gg;
-      ctx.beginPath(); ctx.arc(gx,gy,r.r*0.28,0,Math.PI*2); ctx.fill();
-      ctx.globalAlpha=1;
-    }
-  }
-
-  const crackCount=Math.floor((1-r.hp/r.maxHp)*4.99);
-  if(crackCount>0){
-    ctx.strokeStyle='rgba(20,20,20,0.75)'; ctx.lineWidth=1.8; ctx.lineCap='round';
-    for(let i=0;i<crackCount;i++){
-      const seg=r.cracks[i];
-      ctx.beginPath(); ctx.moveTo(seg[0][0],seg[0][1]);
-      for(let j=1;j<seg.length;j++)ctx.lineTo(seg[j][0],seg[j][1]);
-      ctx.stroke();
-    }
-  }
-
-  if(r.flash>0){
-    ctx.globalCompositeOperation='lighter';
-    ctx.fillStyle='rgba(255,255,255,'+(r.flash*0.28)+')';
-    ctx.beginPath(); ctx.moveTo(s[0][0],s[0][1]);
-    for(let i=1;i<s.length;i++)ctx.lineTo(s[i][0],s[i][1]);
-    ctx.closePath(); ctx.fill();
-    ctx.globalCompositeOperation='source-over';
-  }
-
-  if(locked){
-    ctx.globalAlpha=0.55;
-    ctx.beginPath(); ctx.arc(0,-r.r*0.55,8,0,Math.PI*2);
-    ctx.fillStyle='rgba(20,20,20,0.85)'; ctx.fill();
-    ctx.strokeStyle='#e8b0b0'; ctx.lineWidth=1.5; ctx.stroke();
-    ctx.fillStyle='#e8b0b0'; ctx.font='bold 10px Georgia, serif';
-    ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillText('🔒', 0, -r.r*0.55+2);
-  }
-  ctx.restore();
+function costFor(level){
+  if(level > MAXLVL) return null;
+  return {
+    stone: level*5,
+    coal: level*3,
+    iron: Math.max(0, (level-2)*2),
+    ruby: Math.max(0, (level-4)),
+    diamond: Math.max(0, (level-7)),
+    coins: level*20
+  };
+}
+function canAfford(cost){
+  for(const k in cost) if((inv[k]||0) < cost[k]) return false;
+  return true;
+}
+function payCost(cost){
+  for(const k in cost) inv[k] -= cost[k];
 }
 
-// ===== ОСТАЛЬНЫЕ ФУНКЦИИ ОТРИСОВКИ (восстановлены) =====
-function drawPlayer(){
-  const px=player.x, py=player.y;
-  const bob=Math.sin(player.walkPhase)*2;
-  const legSwing=Math.sin(player.walkPhase)*8;
-  ctx.save();
-  ctx.translate(px,py+bob);
-  // тень
-  ctx.fillStyle='rgba(0,0,0,0.25)';
-  ctx.beginPath(); ctx.ellipse(0,14,16,8,0,0,Math.PI*2); ctx.fill();
-  // ноги
-  ctx.strokeStyle='#3a2a1a'; ctx.lineWidth=5; ctx.lineCap='round';
-  ctx.beginPath();
-  ctx.moveTo(-5,4); ctx.lineTo(-5+legSwing*0.6,18);
-  ctx.moveTo(5,4); ctx.lineTo(5-legSwing*0.6,18);
-  ctx.stroke();
-  // тело
-  ctx.fillStyle='#5a4a3a';
-  ctx.beginPath(); ctx.ellipse(0,0,12,16,0,0,Math.PI*2); ctx.fill();
-  // голова
-  ctx.fillStyle='#e8c8a0';
-  ctx.beginPath(); ctx.arc(0,-16,10,0,Math.PI*2); ctx.fill();
-  // волосы
-  ctx.fillStyle='#2a1a0a';
-  ctx.beginPath(); ctx.arc(0,-20,9,Math.PI,0); ctx.fill();
-  // глаза
-  ctx.fillStyle='#1a1a1a';
-  ctx.beginPath(); ctx.arc(-3+player.face*2,-16,1.8,0,Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(4+player.face*2,-16,1.8,0,Math.PI*2); ctx.fill();
-  // кирка
-  ctx.save();
-  ctx.translate(player.face*14, -2);
-  ctx.rotate(player.face*armAngle());
-  ctx.strokeStyle='#6a4a2a'; ctx.lineWidth=4; ctx.lineCap='round';
-  ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,26); ctx.stroke();
-  ctx.fillStyle='#8a8a8a';
-  ctx.beginPath(); ctx.moveTo(-8,4); ctx.lineTo(8,4); ctx.lineTo(0,-6); ctx.closePath(); ctx.fill();
-  ctx.restore();
-  ctx.restore();
+/* =========================================================
+   SPAWNING TEXT / PARTICLES
+   ========================================================= */
+function spawnScreenText(text, color, size){
+  screenTexts.push({text, color, size:size||26, x:0, y:0, life:1.6, maxLife:1.6});
 }
-
-function drawPet(){
-  if(petState.level<=0)return;
-  const px=petState.x, py=petState.y;
-  ctx.save();
-  ctx.translate(px,py);
-  ctx.fillStyle='rgba(0,0,0,0.2)';
-  ctx.beginPath(); ctx.ellipse(0,8,12,6,0,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle='#6a5a4a';
-  ctx.beginPath(); ctx.ellipse(0,0,12,10,0,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle='#5a4a3a';
-  ctx.beginPath(); ctx.ellipse(0,-6,8,7,0,0,Math.PI*2); ctx.fill();
-  // глаза
-  ctx.fillStyle='#1a1a1a';
-  ctx.beginPath(); ctx.arc(-3,-7,1.5,0,Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(3,-7,1.5,0,Math.PI*2); ctx.fill();
-  // нос
-  ctx.fillStyle='#e8a0a0';
-  ctx.beginPath(); ctx.arc(0,-4,2,0,Math.PI*2); ctx.fill();
-  ctx.restore();
+function spawnFloatText(x, y, text, color){
+  floatTexts.push({x, y, text, color:color||'#fff', life:1.2, maxLife:1.2});
 }
-
-function drawTorch(t){
-  const flicker=0.8+0.2*Math.sin(performance.now()/100+t.seed);
-  ctx.save(); ctx.translate(t.x,t.y);
-  ctx.fillStyle='rgba(0,0,0,0.15)';
-  ctx.beginPath(); ctx.ellipse(0,6,8,4,0,0,Math.PI*2); ctx.fill();
-  ctx.strokeStyle='#5a3a1a'; ctx.lineWidth=3;
-  ctx.beginPath(); ctx.moveTo(0,4); ctx.lineTo(0,-12); ctx.stroke();
-  ctx.fillStyle='#ff8020';
-  ctx.beginPath(); ctx.ellipse(0,-14,6*flicker,10*flicker,0,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle='#ffcc40';
-  ctx.beginPath(); ctx.ellipse(0,-16,3*flicker,6*flicker,0,0,Math.PI*2); ctx.fill();
-  ctx.restore();
-}
-
-function drawPortal(){
-  if(currentLevel!==0)return;
-  ctx.save(); ctx.translate(portal.x,portal.y);
-  const pulse=0.8+0.2*Math.sin(performance.now()/400);
-  ctx.fillStyle='rgba(0,0,0,0.3)';
-  ctx.beginPath(); ctx.ellipse(0,20,40,15,0,0,Math.PI*2); ctx.fill();
-  ctx.strokeStyle='#6a5a4a'; ctx.lineWidth=6;
-  ctx.beginPath(); ctx.ellipse(0,0,34,22,0,0,Math.PI*2); ctx.stroke();
-  ctx.fillStyle='rgba(20,10,5,0.9)';
-  ctx.beginPath(); ctx.ellipse(0,0,30,18,0,0,Math.PI*2); ctx.fill();
-  // лестница
-  ctx.strokeStyle='#5a4a3a'; ctx.lineWidth=3;
-  for(let i=0;i<4;i++){
-    const yy=4+i*6;
-    ctx.beginPath(); ctx.moveTo(-10-i*2,yy); ctx.lineTo(10+i*2,yy); ctx.stroke();
-  }
-  ctx.fillStyle=`rgba(200,180,140,${0.4*pulse})`;
-  ctx.beginPath(); ctx.ellipse(0,-10,20,8,0,0,Math.PI*2); ctx.fill();
-  ctx.restore();
-}
-
-function drawHatch(){
-  if(currentLevel===0)return;
-  ctx.save(); ctx.translate(hatch.x,hatch.y);
-  ctx.fillStyle='rgba(0,0,0,0.25)';
-  ctx.beginPath(); ctx.ellipse(0,16,38,14,0,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle='#6a4a2a';
-  ctx.fillRect(-30,-12,60,24);
-  ctx.strokeStyle='#3a2a1a'; ctx.lineWidth=3; ctx.strokeRect(-30,-12,60,24);
-  ctx.strokeStyle='#4a3a2a'; ctx.lineWidth=2;
-  for(let i=-20;i<=20;i+=10){
-    ctx.beginPath(); ctx.moveTo(i,-12); ctx.lineTo(i,12); ctx.stroke();
-  }
-  ctx.fillStyle='#8a6a4a';
-  ctx.beginPath(); ctx.arc(0,0,6,0,Math.PI*2); ctx.fill();
-  ctx.restore();
-}
-
-function drawCrack(){
-  if(currentLevel!==2)return;
-  ctx.save(); ctx.translate(crack.x,crack.y);
-  const pulse=0.7+0.3*Math.sin(performance.now()/300);
-  ctx.fillStyle='rgba(0,0,0,0.3)';
-  ctx.beginPath(); ctx.ellipse(0,18,42,16,0,0,Math.PI*2); ctx.fill();
-  ctx.strokeStyle='#3a1a0a'; ctx.lineWidth=5;
-  ctx.beginPath();
-  ctx.moveTo(-30,10); ctx.quadraticCurveTo(-10,-5,0,-25);
-  ctx.quadraticCurveTo(10,-5,30,10);
-  ctx.stroke();
-  ctx.fillStyle=`rgba(255,100,20,${0.4*pulse})`;
-  ctx.beginPath(); ctx.ellipse(0,-8,18,10,0,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle=`rgba(255,200,100,${0.6*pulse})`;
-  ctx.beginPath(); ctx.arc(0,-12,6,0,Math.PI*2); ctx.fill();
-  ctx.restore();
-}
-
-function drawMerchant(){
-  if(currentLevel!==0 && currentLevel!==1 && currentLevel!==2 && currentLevel!==3)return;
-  ctx.save(); ctx.translate(merchant.x,merchant.y);
-  ctx.fillStyle='rgba(0,0,0,0.2)';
-  ctx.beginPath(); ctx.ellipse(0,16,18,8,0,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle='#7a5a3a';
-  ctx.beginPath(); ctx.ellipse(0,0,14,18,0,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle='#e8c8a0';
-  ctx.beginPath(); ctx.arc(0,-18,10,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle='#4a3a2a';
-  ctx.beginPath(); ctx.arc(0,-22,9,Math.PI,0); ctx.fill();
-  ctx.fillStyle='#1a1a1a';
-  ctx.beginPath(); ctx.arc(-3,-18,1.5,0,Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(3,-18,1.5,0,Math.PI*2); ctx.fill();
-  // мешок
-  ctx.fillStyle='#8a7a5a';
-  ctx.beginPath(); ctx.ellipse(16,6,10,12,0.3,0,Math.PI*2); ctx.fill();
-  ctx.strokeStyle='#5a4a3a'; ctx.lineWidth=2; ctx.stroke();
-  ctx.restore();
-}
-
-function drawShop(){
-  ctx.save(); ctx.translate(amuletShop.x,amuletShop.y);
-  ctx.fillStyle='rgba(0,0,0,0.2)';
-  ctx.beginPath(); ctx.ellipse(0,16,26,10,0,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle='#6a4a2a';
-  ctx.fillRect(-22,-10,44,22);
-  ctx.strokeStyle='#3a2a1a'; ctx.lineWidth=3; ctx.strokeRect(-22,-10,44,22);
-  ctx.fillStyle='#8a6a4a';
-  ctx.beginPath(); ctx.moveTo(-22,-10); ctx.lineTo(0,-26); ctx.lineTo(22,-10); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle='#5a3a1a'; ctx.lineWidth=2; ctx.stroke();
-  // амулет
-  ctx.fillStyle='#d4af37';
-  ctx.beginPath(); ctx.arc(0,4,6,0,Math.PI*2); ctx.fill();
-  ctx.strokeStyle='#8a6a08'; ctx.lineWidth=1.5; ctx.stroke();
-  ctx.restore();
-}
-
-function drawOldMan(){ drawNPC(oldMan,'#8a8a7a','#4a4a3a'); }
-function drawChiefMiner(){ drawNPC(chiefMiner,'#6a5a4a','#2a2a2a'); }
-function drawHermit(){ drawNPC(hermit,'#5a5a6a','#2a2a3a'); }
-function drawFireMan(){ drawNPC(fireMan,'#8a3a2a','#4a1a0a'); }
-
-function drawNPC(npc,color,darkColor){
-  if(currentLevel===0 && npc===oldMan){}
-  else if(currentLevel===1 && npc===chiefMiner){}
-  else if(currentLevel===2 && npc===hermit){}
-  else if(currentLevel===3 && npc===fireMan){}
-  else return;
-  ctx.save(); ctx.translate(npc.x,npc.y);
-  ctx.fillStyle='rgba(0,0,0,0.2)';
-  ctx.beginPath(); ctx.ellipse(0,16,14,7,0,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle=darkColor;
-  ctx.beginPath(); ctx.ellipse(0,2,12,16,0,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle='#e8c8a0';
-  ctx.beginPath(); ctx.arc(0,-16,9,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle=color;
-  ctx.beginPath(); ctx.arc(0,-20,8,Math.PI,0); ctx.fill();
-  ctx.fillStyle='#1a1a1a';
-  ctx.beginPath(); ctx.arc(-3,-16,1.5,0,Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(3,-16,1.5,0,Math.PI*2); ctx.fill();
-  ctx.restore();
-}
-
-function drawParticles(){
-  for(const p of particles){
-    const a=p.life/p.maxLife;
-    ctx.globalAlpha=a;
-    ctx.fillStyle=p.color;
-    ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
-    ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);
-    ctx.restore();
-  }
-  ctx.globalAlpha=1;
-}
-
-function drawFloatTexts(){
-  for(const f of floatTexts){
-    const a=f.life/f.maxLife;
-    ctx.globalAlpha=a;
-    ctx.fillStyle=f.color;
-    ctx.font='bold 16px Georgia, serif';
-    ctx.textAlign='center';
-    ctx.textBaseline='middle';
-    ctx.fillText(f.text,f.x,f.y);
-  }
-  ctx.globalAlpha=1;
-}
-
-function drawScreenTexts(){
-  for(const s of screenTexts){
-    const a=s.life/s.maxLife;
-    ctx.globalAlpha=a;
-    ctx.fillStyle=s.color;
-    ctx.font=`bold ${s.size}px Georgia, serif`;
-    ctx.textAlign='center';
-    ctx.textBaseline='middle';
-    ctx.fillText(s.text,W/2,H/2-40);
-  }
-  ctx.globalAlpha=1;
-}
-
-function drawFootprints(){
-  for(const f of footprints){
-    ctx.save();
-    ctx.globalAlpha=f.life/f.maxLife*0.5;
-    ctx.translate(f.x,f.y); ctx.rotate(f.rot);
-    ctx.fillStyle='#3a2a1a';
-    ctx.beginPath(); ctx.ellipse(0,0,5,3,0,0,Math.PI*2); ctx.fill();
-    ctx.restore();
-  }
-}
-
-function drawLighting(){
-  // Простое затемнение для пещер/ада
-  if(currentLevel===0)return;
-  const darkness=currentLevel===1?0.35:currentLevel===2?0.55:0.65;
-  ctx.fillStyle=`rgba(0,0,0,${darkness})`;
-  ctx.fillRect(0,0,W,H);
-}
-
-function render(){
-  ctx.clearRect(0,0,W,H);
-  const shakeX=cameraShake>0?(Math.random()-0.5)*cameraShake:0;
-  const shakeY=cameraShake>0?(Math.random()-0.5)*cameraShake:0;
-  ctx.save();
-  ctx.translate(W/2-cam.x+shakeX, H/2-cam.y+shakeY);
-
-  drawGround();
-  drawDecor();
-  for(const w of edgeWalls)drawWall(w);
-  drawPortal(); drawHatch(); drawCrack();
-  for(const t of torches)drawTorch(t);
-  for(const m of caveMushrooms){} // можно добавить
-  for(const c of chests)drawChest(c);
-  for(const r of rocks)drawRock(r);
-  drawMerchant(); drawShop();
-  drawOldMan(); drawChiefMiner(); drawHermit(); drawFireMan();
-  drawPet();
-  drawPlayer();
-  drawParticles();
-  drawFloatTexts();
-  drawFootprints();
-  drawScreenTexts();
-
-  ctx.restore();
-  drawLighting();
-
-  // Виньетка перехода
-  if(transition.alpha>0){
-    ctx.fillStyle=`rgba(0,0,0,${transition.alpha})`;
-    ctx.fillRect(0,0,W,H);
-  }
-}
-
-// ===== GAME LOOP =====
-let started = false, paused = false;
-let lastTime=performance.now();
-function gameLoop(now){
-  const dt=Math.min(0.05,(now-lastTime)/1000);
-  lastTime=now;
-  if(started && !paused)update(dt);
-  render();
-  requestAnimationFrame(gameLoop);
-}
-requestAnimationFrame(gameLoop);
-
-// ===== VK BRIDGE: СОХРАНЕНИЕ / ЗАГРУЗКА =====
-async function vkSaveGame(data){
-  if(!vkBridgeReady)return false;
-  try{
-    await vkBridge.send('VKWebAppStorageSet', {
-      key: 'stoneAgeSave',
-      value: JSON.stringify(data)
+function spawnParticles(x, y, color, count){
+  for(let i=0;i<count;i++){
+    const a = Math.random()*Math.PI*2;
+    const sp = 60 + Math.random()*140;
+    particles.push({
+      x, y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp,
+      size: 2+Math.random()*4, color,
+      rot: Math.random()*Math.PI*2, vr: (Math.random()-0.5)*10,
+      life:0.6+Math.random()*0.4, maxLife:1
     });
-    return true;
-  }catch(e){
-    console.warn('VK Storage save failed:', e);
-    return false;
   }
 }
 
-async function vkLoadGame(){
-  if(!vkBridgeReady)return null;
-  try{
-    const res = await vkBridge.send('VKWebAppStorageGet', { keys: ['stoneAgeSave'] });
-    if(res.keys && res.keys[0] && res.keys[0].value){
-      return JSON.parse(res.keys[0].value);
-    }
-  }catch(e){
-    console.warn('VK Storage load failed:', e);
+/* =========================================================
+   ROCK GENERATION
+   ========================================================= */
+let rockIdCounter = 0;
+
+function makeShape(radius, seed){
+  const rng = mulberry32(seed);
+  const pts = [];
+  const n = 8 + Math.floor(rng()*4);
+  for(let i=0;i<n;i++){
+    const a = (i/n)*Math.PI*2;
+    const r = radius*(0.82 + rng()*0.3);
+    pts.push([Math.cos(a)*r, Math.sin(a)*r]);
   }
-  return null;
+  return pts;
+}
+function makeCracks(radius, seed){
+  const rng = mulberry32(seed);
+  const cracks = [];
+  for(let i=0;i<5;i++){
+    const seg = [];
+    let x = (rng()-0.5)*radius*1.2;
+    let y = (rng()-0.5)*radius*1.2;
+    seg.push([x, y]);
+    for(let j=1;j<3;j++){
+      x += (rng()-0.5)*radius*0.6;
+      y += (rng()-0.5)*radius*0.6;
+      seg.push([x, y]);
+    }
+    cracks.push(seg);
+  }
+  return cracks;
+}
+function makeSpecs(radius, seed, count){
+  const rng = mulberry32(seed);
+  const specs = [];
+  for(let i=0;i<count;i++){
+    const a = rng()*Math.PI*2;
+    const r = rng()*radius*0.55;
+    specs.push({
+      x: Math.cos(a)*r, y: Math.sin(a)*r,
+      s: 1.5 + rng()*2.2,
+      rot: rng()*Math.PI
+    });
+  }
+  return specs;
+}
+function rockHP(type, size){
+  const base = ROCK_DEF[type] ? ROCK_DEF[type].hp : 5;
+  const mult = size === 'small' ? 1 : size === 'medium' ? 1.6 : 2.4;
+  return Math.round(base * mult);
+}
+function makeRock(type, x, y, size, seed, bossTier){
+  const radius = size === 'small' ? 16 : size === 'medium' ? 25 : 35;
+  const r = radius + (seed % 4);
+  const hp = rockHP(type, size);
+  const rng = mulberry32(seed*113 + type.length*7);
+  const def = ROCK_DEF[type] || ROCK_DEF.stone;
+  return {
+    id: ++rockIdCounter,
+    type, x, y, r,
+    size, hp, maxHp: hp,
+    shape: makeShape(r, seed),
+    cracks: makeCracks(r, seed+1),
+    specs: def.dot ? makeSpecs(r, seed+2, Math.max(3, Math.floor(r/6))) : [],
+    specStyle: type === 'diamond' ? 'star' : 'default',
+    glint: rng()*Math.PI*2,
+    flash: 0, shake: 0,
+    dead: false, debris: null, deadTime: 0,
+    isBoss: !!bossTier,
+    bossTier: bossTier || 0
+  };
+}
+function makeChest(x, y, seed){
+  return {
+    x, y, opened: false,
+    lidOpen: 0,
+    seed: seed||Math.random()*1000
+  };
+}
+function pickTypeFromPool(pool, rng){
+  return pool[Math.floor(rng()*pool.length)];
+}
+function generateSurfaceRocks(){
+  surfaceRocks.length = 0;
+  const rng = mulberry32(1001);
+  const pool = ['stone','stone','stone','stone','coal','coal','iron','iron','ruby','diamond'];
+  for(let i=0;i<55;i++){
+    let x, y;
+    do {
+      x = 200 + rng()*(world.w-400);
+      y = 200 + rng()*(world.h-400);
+    } while(Math.hypot(x-player.x, y-player.y) < 160 || Math.hypot(x-portal.x, y-portal.y) < 90);
+    const type = pickTypeFromPool(pool, rng);
+    const size = rng()<0.55 ? 'small' : rng()<0.75 ? 'medium' : 'large';
+    surfaceRocks.push(makeRock(type, x, y, size, i+1));
+  }
+  // Босс: золотой голем
+  surfaceRocks.push(makeRock('golden', world.w/2, world.h/2 - 700, 'large', 9999, 1));
+
+  surfaceChests.length = 0;
+  for(let i=0;i<4;i++){
+    surfaceChests.push(makeChest(300 + rng()*(world.w-600), 300 + rng()*(world.h-600), i+11));
+  }
+}
+function generateUndergroundRocks(){
+  undergroundRocks.length = 0;
+  const rng = mulberry32(2002);
+  const pool = ['stone','coal','iron','sandstone','sandstone','sapphire','sapphire','diamond','diamond'];
+  for(let i=0;i<48;i++){
+    let x, y;
+    do {
+      x = 200 + rng()*(world.w-400);
+      y = 200 + rng()*(world.h-400);
+    } while(Math.hypot(x-player.x, y-player.y) < 160 || Math.hypot(x-hatch.x, y-hatch.y) < 90);
+    const type = pickTypeFromPool(pool, rng);
+    const size = rng()<0.5 ? 'small' : rng()<0.7 ? 'medium' : 'large';
+    undergroundRocks.push(makeRock(type, x, y, size, i+100));
+  }
+  undergroundRocks.push(makeRock('diamond', world.w/2 + 500, world.h/2, 'large', 8888, 2));
+  undergroundChests.length = 0;
+  for(let i=0;i<4;i++){
+    undergroundChests.push(makeChest(300 + rng()*(world.w-600), 300 + rng()*(world.h-600), i+22));
+  }
+}
+function generateCaveRocks(){
+  caveRocks.length = 0;
+  const rng = mulberry32(3003);
+  const pool = ['deepStone','deepStone','obsidian','emerald','emerald','amethyst','diamond','iron'];
+  for(let i=0;i<42;i++){
+    let x, y;
+    do {
+      x = 200 + rng()*(world.w-400);
+      y = 200 + rng()*(world.h-400);
+    } while(Math.hypot(x-player.x, y-player.y) < 160 || Math.hypot(x-crack.x, y-crack.y) < 90);
+    const type = pickTypeFromPool(pool, rng);
+    const size = rng()<0.45 ? 'small' : rng()<0.75 ? 'medium' : 'large';
+    caveRocks.push(makeRock(type, x, y, size, i+200));
+  }
+  caveChests.length = 0;
+  for(let i=0;i<3;i++){
+    caveChests.push(makeChest(300 + rng()*(world.w-600), 300 + rng()*(world.h-600), i+33));
+  }
+}
+function generateHellRocks(){
+  hellRocks.length = 0;
+  const rng = mulberry32(4004);
+  const pool = ['hellStone','hellStone','magma','magma','gold','obsidian','ruby'];
+  for(let i=0;i<36;i++){
+    let x, y;
+    do {
+      x = 200 + rng()*(world.w-400);
+      y = 200 + rng()*(world.h-400);
+    } while(Math.hypot(x-player.x, y-player.y) < 160);
+    const type = pickTypeFromPool(pool, rng);
+    const size = rng()<0.4 ? 'small' : rng()<0.75 ? 'medium' : 'large';
+    hellRocks.push(makeRock(type, x, y, size, i+300));
+  }
+  // Финальный босс
+  hellRocks.push(makeRock('magma', world.w/2, world.h/2 - 500, 'large', 7777, 3));
+  hellChests.length = 0;
+  for(let i=0;i<3;i++){
+    hellChests.push(makeChest(300 + rng()*(world.w-600), 300 + rng()*(world.h-600), i+44));
+  }
 }
 
-// Переопределяем saveGame / loadGame с учётом VK Bridge
-const originalSaveGame = saveGame;
-saveGame = async function(){
-  if(!ENABLE_SAVE)return;
-  const data={inv,pickLevel:pick.level,speedLevel:speedState.level,petLevel:petState.level,
-    currentLevel,x:player.x,y:player.y,questState};
-  // Пытаемся сохранить в VK Storage, если доступен, иначе localStorage
-  const ok = await vkSaveGame(data);
-  if(!ok){
-    try{ localStorage.setItem('stoneAgeSave', JSON.stringify(data)); }catch(e){}
+/* =========================================================
+   LOAD LEVEL RESOURCES
+   ========================================================= */
+function loadLevelResources(){
+  if(currentLevel === 0){
+    if(surfaceRocks.length === 0) generateSurfaceRocks();
+    rocks = surfaceRocks; chests = surfaceChests;
+  } else if(currentLevel === 1){
+    if(undergroundRocks.length === 0) generateUndergroundRocks();
+    rocks = undergroundRocks; chests = undergroundChests;
+  } else if(currentLevel === 2){
+    if(caveRocks.length === 0) generateCaveRocks();
+    rocks = caveRocks; chests = caveChests;
+  } else {
+    if(hellRocks.length === 0) generateHellRocks();
+    rocks = hellRocks; chests = hellChests;
   }
-};
+}
 
-const originalLoadGame = loadGame;
-loadGame = async function(){
-  if(!ENABLE_SAVE)return;
-  let data = await vkLoadGame();
-  if(!data){
-    try{
-      const raw = localStorage.getItem('stoneAgeSave');
-      if(raw) data = JSON.parse(raw);
-    }catch(e){}
-  }
-  if(!data)return;
-  try{
-    Object.assign(inv,data.inv);
-    pick.level=data.pickLevel;
-    speedState.level=data.speedLevel;
-    petState.level=data.petLevel||0;
-    currentLevel=data.currentLevel||0;
-    player.x=data.x; player.y=data.y;
-    if(data.questState)Object.assign(questState,data.questState);
-    cam.x=player.x; cam.y=player.y;
-    petState.x=player.x; petState.y=player.y;
-    if(currentLevel===3){generateUndergroundRocks();generateCaveRocks();generateHellRocks();rocks=hellRocks;chests=hellChests;}
-    else if(currentLevel===2){generateUndergroundRocks();generateCaveRocks();rocks=caveRocks;chests=caveChests;}
-    else if(currentLevel===1){generateUndergroundRocks();rocks=undergroundRocks;chests=undergroundChests;}
-    else{rocks=surfaceRocks;chests=surfaceChests;}
-    updateHUDVisibility(); updateHUD();
-  }catch(e){console.error('Ошибка загрузки:',e);}
-};
+/* =========================================================
+   INPUT
+   ========================================================= */
+const keys = {};
+let swingTimer = 0;
+let sprintTimer = 0, sprintCooldown = 0;
+let footprintTimer = 0;
+const joystick = { active:false, dx:0, dy:0 };
 
-// ===== КНОПКА "ПРОДАТЬ ВСЁ x3 ЗА РЕКЛАМУ" =====
-document.getElementById('sellAllX3Btn').addEventListener('click', async ()=>{
-  if(!vkBridgeReady){
-    // Если VK Bridge недоступен (например, локально), просто продаём втрое
-    // Но для честности можно показать сообщение
-    console.warn('VK Bridge не готов, реклама недоступна');
-    // Всё равно выдадим x3 для тестирования? Лучше заблокировать.
-    // Но для локальной отладки можно разрешить.
-    // Вернём false.
-    alert('Реклама доступна только в VK Games');
-    return;
+window.addEventListener('keydown', e => {
+  keys[e.key] = true;
+  if(e.key === ' ' || e.key === 'Spacebar'){
+    e.preventDefault();
+    swing();
   }
-  try{
-    // Проверяем наличие рекламы
-    const check = await vkBridge.send('VKWebAppCheckNativeAds', { ad_format: 'reward' });
-    if(!check.result){
-      alert('Реклама временно недоступна, попробуйте позже');
-      return;
-    }
-    // Реклама
-    const show = await vkBridge.send('VKWebAppShowNativeAds', { ad_format: 'reward' });
-    if(show.result){
-      // Начисляем тройную выручку
-      sellAllResources(3);
-    } else {
-      alert('Реклама не была просмотрена до конца');
-    }
-  }catch(e){
-    console.error('Rewarded ad error:', e);
-    alert('Ошибка показа рекламы');
+  if(e.key === 'e' || e.key === 'E'){
+    e.preventDefault();
+    handleInteract();
+  }
+  if(e.key === 'Shift') trySprint();
+});
+window.addEventListener('keyup', e => { keys[e.key] = false; });
+
+canvas.addEventListener('mousedown', e => {
+  if(e.button === 0){
+    initAudio();
+    swing();
   }
 });
 
-// Вспомогательная функция продажи всех ресурсов с множителем
-function sellAllResources(multiplier=1){
-  let totalCoins=0;
-  const order = currentLevel===0?SURFACE_TRADE_ORDER:
-                currentLevel===1?UNDERGROUND_TRADE_ORDER:
-                currentLevel===2?CAVE_TRADE_ORDER:HELL_TRADE_ORDER;
-  for(const res of order){
-    const price=PRICES[res]||0;
-    const amount=inv[res]||0;
-    if(amount>0 && price>0){
-      totalCoins += amount * price * multiplier;
-      inv[res]=0;
-    }
+// Joystick
+const joyEl = document.getElementById('joystick');
+const joyKnob = document.getElementById('joystick-knob');
+let joyCenter = { x:0, y:0 };
+joyEl.addEventListener('pointerdown', e => {
+  initAudio();
+  joystick.active = true;
+  const rect = joyEl.getBoundingClientRect();
+  joyCenter = { x: rect.left + rect.width/2, y: rect.top + rect.height/2 };
+  joyEl.setPointerCapture(e.pointerId);
+});
+joyEl.addEventListener('pointermove', e => {
+  if(!joystick.active) return;
+  const dx = e.clientX - joyCenter.x;
+  const dy = e.clientY - joyCenter.y;
+  const max = 50;
+  const len = Math.hypot(dx, dy);
+  const k = len > max ? max/len : 1;
+  joystick.dx = (dx*k)/max;
+  joystick.dy = (dy*k)/max;
+  joyKnob.style.transform = `translate(calc(-50% + ${dx*k}px), calc(-50% + ${dy*k}px))`;
+});
+joyEl.addEventListener('pointerup', () => {
+  joystick.active = false;
+  joystick.dx = 0; joystick.dy = 0;
+  joyKnob.style.transform = 'translate(-50%, -50%)';
+});
+joyEl.addEventListener('pointercancel', () => {
+  joystick.active = false; joystick.dx = 0; joystick.dy = 0;
+  joyKnob.style.transform = 'translate(-50%, -50%)';
+});
+
+document.getElementById('btn-attack').addEventListener('click', () => { initAudio(); swing(); });
+document.getElementById('btn-interact').addEventListener('click', () => { initAudio(); handleInteract(); });
+document.getElementById('btn-sprint').addEventListener('click', () => { initAudio(); trySprint(); });
+
+/* =========================================================
+   PLAYER / PET UPDATE
+   ========================================================= */
+function updatePlayerMovement(dt){
+  let dx = 0, dy = 0;
+  if(keys['w'] || keys['W'] || keys['ArrowUp'])    dy -= 1;
+  if(keys['s'] || keys['S'] || keys['ArrowDown'])  dy += 1;
+  if(keys['a'] || keys['A'] || keys['ArrowLeft'])  dx -= 1;
+  if(keys['d'] || keys['D'] || keys['ArrowRight']) dx += 1;
+  if(joystick.active){
+    dx = joystick.dx; dy = joystick.dy;
+  }
+  const len = Math.hypot(dx, dy);
+  if(len > 0.05){
+    if(len > 1){ dx /= len; dy /= len; }
+    player.moving = true;
+    player.walkPhase += dt*11;
+    if(Math.abs(dx) > 0.05) player.face = dx > 0 ? 1 : -1;
+  } else {
+    player.moving = false;
   }
 
-  ['gold','magma'].forEach(res=>{
-    const price=PRICES[res]||0;
-    const amount=inv[res]||0;
-    if(amount>0 && price>0){
-      totalCoins += amount * price * multiplier;
-      inv[res]=0;
+  let speed = player.baseSpeed;
+  speed *= 1 + currentSpeedBonus()/100;
+  speed *= 1 + getPetWalkBonus();
+  if(inv.speedCharm) speed *= 1.15;
+  if(inv.boots && sprintTimer > 0) speed *= 1.8;
+
+  const nx = player.x + dx*speed*dt;
+  const ny = player.y + dy*speed*dt;
+  player.x = clamp(nx, 60, world.w-60);
+  player.y = clamp(ny, 60, world.h-60);
+
+  if(player.moving && currentLevel === 0){
+    footprintTimer -= dt;
+    if(footprintTimer <= 0){
+      footprintTimer = 0.18;
+      footprints.push({
+        x: player.x + (Math.random()-0.5)*10,
+        y: player.y + 14,
+        rot: Math.random()*Math.PI,
+        life: 3, maxLife: 3
+      });
     }
-  });
-  if(totalCoins>0){
+  }
+}
+
+function updatePet(dt){
+  if(petState.level <= 0) return;
+  const targetX = player.x - player.face * 45;
+  const targetY = player.y + 25;
+  petState.x = lerp(petState.x, targetX, 0.08);
+  petState.y = lerp(petState.y, targetY, 0.08);
+}
+
+function trySprint(){
+  if(!inv.boots) return;
+  if(sprintCooldown > 0) return;
+  if(sprintTimer > 0) return;
+  sprintTimer = 2;
+  sprintCooldown = 7;
+}
+
+/* =========================================================
+   MINING
+   ========================================================= */
+function swing(){
+  if(transition.phase !== 'none') return;
+  if(swingTimer > 0) return;
+  swingTimer = pickDuration();
+  const target = getPickTarget();
+  if(target) doHit(target);
+}
+function getPickTarget(){
+  let best = null, bestDist = 95;
+  for(const r of rocks){
+    if(r.dead) continue;
+    const d = Math.hypot(r.x-player.x, r.y-player.y);
+    if(d < bestDist){
+      const dx = r.x - player.x;
+      if(dx*player.face >= -30 || d < 50){
+        bestDist = d;
+        best = r;
+      }
+    }
+  }
+  return best;
+}
+function doHit(r){
+  const req = getRockReqLvl(r);
+  if(req > pick.level){
+    playBlockedSound();
+    spawnFloatText(r.x, r.y - r.r - 10, '🔒 ур. ' + req, '#e8b0b0');
+    return;
+  }
+  const dmg = getPickDamage();
+  r.hp -= dmg;
+  r.flash = 1;
+  r.shake = 1;
+  playHitSound();
+  spawnParticles(r.x, r.y, getRockBaseColors(r.type, r.isBoss ? r.bossTier : 0).base, 5);
+  if(r.hp <= 0){
+    destroyRock(r);
+  }
+}
+function destroyRock(r){
+  r.dead = true;
+  r.deadTime = 0;
+  const bc = getRockBaseColors(r.type, r.isBoss ? r.bossTier : 0);
+  r.debris = [];
+  for(let i=0;i<8;i++){
+    const a = Math.random()*Math.PI*2;
+    const d = Math.random()*r.r*0.9;
+    r.debris.push({
+      x: Math.cos(a)*d, y: Math.sin(a)*d,
+      size: 3 + Math.random()*5,
+      rot: Math.random()*Math.PI
+    });
+  }
+  spawnParticles(r.x, r.y, bc.base, 14);
+  playBreakSound();
+
+  // Loot
+  const def = ROCK_DEF[r.type];
+  const mult = r.size === 'small' ? 1 : r.size === 'medium' ? 2 : 3;
+  const bossMult = r.isBoss ? 5 : 1;
+  const amount = (1 + Math.floor(Math.random()*2)) * mult * bossMult;
+
+  if(r.isBoss){
+    // Bosses drop a mix
+    const loots = r.bossTier === 1 ? [{t:'gold',a:amount*2},{t:'coins',a:amount*10}]
+                : r.bossTier === 2 ? [{t:'diamond',a:amount*2},{t:'sapphire',a:amount*2},{t:'coins',a:amount*15}]
+                : [{t:'magma',a:amount*2},{t:'gold',a:amount*2},{t:'coins',a:amount*25}];
+    for(const l of loots){
+      inv[l.t] = (inv[l.t]||0) + l.a;
+      spawnFloatText(r.x + (Math.random()-0.5)*40, r.y - 20, '+' + l.a + ' ' + (l.t==='coins'?'💰':RES_NAMES[l.t]||l.t),
+                     l.t==='coins' ? '#f6e6a8' : '#fff');
+    }
+  } else {
+    inv[r.type] = (inv[r.type]||0) + amount;
+    spawnFloatText(r.x, r.y - 20, '+' + amount + ' ' + (RES_NAMES[r.type]||r.type), '#fff');
+    // Bonus from charms
+    if(inv.necklace && Math.random() < 0.2){
+      inv[r.type] += 1;
+      spawnFloatText(r.x + 20, r.y - 40, '+1 бонус', '#a0ffa0');
+    }
+    if(inv.lootCharm && Math.random() < 0.15){
+      inv[r.type] += 1;
+      spawnFloatText(r.x - 20, r.y - 40, '+1 удача', '#a0ffa0');
+    }
+  }
+  updateHUD();
+  saveGame();
+}
+
+/* =========================================================
+   CHESTS
+   ========================================================= */
+function checkChestPickup(){
+  for(const c of chests){
+    if(c.opened) continue;
+    if(Math.hypot(player.x-c.x, player.y-c.y) < 32){
+      openChest(c);
+    }
+  }
+  for(const c of chests){
+    if(c.opened && c.lidOpen < 1) c.lidOpen = Math.min(1, c.lidOpen + 0.08);
+  }
+}
+function openChest(c){
+  c.opened = true;
+  const coins = 5 + Math.floor(Math.random()*16);
+  inv.coins += coins;
+  spawnScreenText('+' + coins + ' монет', '#f6e6a8', 24);
+  playCoinSound();
+  updateHUD();
+  saveGame();
+}
+
+/* =========================================================
+   INTERACTION
+   ========================================================= */
+function near(p, radius){ return Math.hypot(player.x-p.x, player.y-p.y) < (radius||p.talkRadius||100); }
+
+function handleInteract(){
+  if(transition.phase !== 'none') return;
+
+  // Портал (0 → 1, 1 → 0)
+  if((currentLevel === 0 || currentLevel === 1) && near(portal)){
+    switchLevel(currentLevel === 0 ? 1 : 0);
+    return;
+  }
+  // Люк (1 → 2, 2 → 1, 3 → 2)
+  if(currentLevel >= 1 && near(hatch)){
+    if(currentLevel === 1) switchLevel(2);
+    else if(currentLevel === 2) switchLevel(1);
+    else if(currentLevel === 3) switchLevel(2);
+    return;
+  }
+  // Трещина (2 → 3)
+  if(currentLevel === 2 && near(crack)){
+    switchLevel(3);
+    return;
+  }
+  // NPC
+  if(currentLevel === 0 && near(oldMan)){ openNPCQuest('oldMan'); return; }
+  if(currentLevel === 1 && near(chiefMiner)){ openNPCQuest('chiefMiner'); return; }
+  if(currentLevel === 2 && near(hermit)){ openNPCQuest('hermit'); return; }
+  if(currentLevel === 3 && near(fireMan)){ openNPCQuest('fireMan'); return; }
+  // Магазины
+  if(currentLevel === 0 && near(merchant)){ openTradeModal(); return; }
+  if(currentLevel === 0 && near(amuletShop)){ openShopModal(); return; }
+}
+
+/* =========================================================
+   LEVEL TRANSITION
+   ========================================================= */
+function switchLevel(target){
+  if(transition.phase !== 'none') return;
+  if(target === currentLevel) return;
+  if(target < 0 || target > 3) return;
+  transition.phase = 'out';
+  transition.alpha = 0;
+  transition.t = 0;
+  transition.fromLevel = currentLevel;
+  transition.targetLevel = target;
+}
+function updateTransition(dt){
+  if(transition.phase === 'none') return;
+  transition.t = Math.min(1, transition.t + dt*2.5);
+  if(transition.phase === 'out'){
+    transition.alpha = transition.t;
+    if(transition.t >= 1){
+      currentLevel = transition.targetLevel;
+      loadLevelResources();
+      // Позиция входа
+      if(currentLevel === 0){ player.x = world.w/2; player.y = world.h/2; }
+      else if(currentLevel === 1){ player.x = world.w/2; player.y = world.h/2 + 200; }
+      else if(currentLevel === 2){ player.x = world.w/2; player.y = world.h/2 + 200; }
+      else { player.x = world.w/2; player.y = world.h/2 + 200; }
+      cam.x = player.x; cam.y = player.y;
+      petState.x = player.x; petState.y = player.y;
+      transition.phase = 'in';
+      transition.t = 0;
+      updateHUDVisibility();
+      updateHUD();
+      saveGame();
+    }
+  } else if(transition.phase === 'in'){
+    transition.alpha = 1 - transition.t;
+    if(transition.t >= 1){
+      transition.phase = 'none';
+      transition.alpha = 0;
+    }
+  }
+}
+
+/* =========================================================
+   UPDATE
+   ========================================================= */
+function update(dt){
+  updatePlayerMovement(dt);
+  updatePet(dt);
+  cam.x = lerp(cam.x, player.x, 0.12);
+  cam.y = lerp(cam.y, player.y, 0.12);
+
+  if(swingTimer > 0) swingTimer = Math.max(0, swingTimer - dt);
+  if(sprintTimer > 0) sprintTimer = Math.max(0, sprintTimer - dt);
+  if(sprintCooldown > 0 && sprintTimer <= 0) sprintCooldown = Math.max(0, sprintCooldown - dt);
+
+  for(const r of rocks){
+    if(r.shake > 0) r.shake *= 0.85;
+    if(r.flash > 0) r.flash = Math.max(0, r.flash - dt*4);
+    if(r.dead) r.deadTime += dt;
+  }
+  for(let i=rocks.length-1;i>=0;i--){
+    if(rocks[i].dead && rocks[i].deadTime > 1.5) rocks.splice(i,1);
+  }
+
+  for(let i=particles.length-1;i>=0;i--){
+    const p = particles[i];
+    p.x += p.vx*dt; p.y += p.vy*dt;
+    p.vx *= 0.92; p.vy *= 0.92;
+    p.vy += 220*dt;
+    p.rot += p.vr*dt;
+    p.life -= dt;
+    if(p.life <= 0) particles.splice(i,1);
+  }
+  for(let i=floatTexts.length-1;i>=0;i--){
+    const f = floatTexts[i];
+    f.y -= 40*dt;
+    f.life -= dt;
+    if(f.life <= 0) floatTexts.splice(i,1);
+  }
+  for(let i=screenTexts.length-1;i>=0;i--){
+    const s = screenTexts[i];
+    s.life -= dt;
+    if(s.life <= 0) screenTexts.splice(i,1);
+  }
+  for(let i=footprints.length-1;i>=0;i--){
+    footprints[i].life -= dt;
+    if(footprints[i].life <= 0) footprints.splice(i,1);
+  }
+
+  checkChestPickup();
+  updateTransition(dt);
+  updateBuffUI();
+}
+function updateBuffUI(){
+  const sprintBar = document.getElementById('barSprint');
+  if(sprintTimer > 0 || sprintCooldown > 0){
+    sprintBar.classList.add('active');
+    const pct = sprintTimer > 0 ? (sprintTimer/2)*100 : (1 - sprintCooldown/7)*100;
+    sprintBar.querySelector('.buff-fill').style.width = Math.max(0, Math.min(100, pct)) + '%';
+  } else {
+    sprintBar.classList.remove('active');
+  }
+}
+
+/* =========================================================
+   UI UPDATES
+   ========================================================= */
+function updateHUD(){
+  const ids = ['stone','coal','iron','ruby','diamond','sandstone','sapphire','emerald',
+    'deepStone','obsidian','amethyst','gold','hellStone','magma','coins'];
+  for(const k of ids){
+    const el = document.getElementById('c' + k.charAt(0).toUpperCase() + k.slice(1));
+    if(el) el.textContent = Math.floor(inv[k]||0);
+  }
+  document.getElementById('lvlBadge').textContent = 'lvl. ' + pick.level;
+  document.getElementById('speedBadge').textContent = 'lvl. ' + speedState.level;
+  document.getElementById('petBadge').textContent = 'lvl. ' + petState.level;
+  document.getElementById('coinCount').textContent = Math.floor(inv.coins);
+}
+function updateHUDVisibility(){
+  const show = (id, on) => { const el = document.getElementById(id); if(el) el.style.display = on ? '' : 'none'; };
+  show('resSandstone', currentLevel >= 1);
+  show('resSapphire',  currentLevel >= 1);
+  show('resDeepStone', currentLevel >= 2);
+  show('resObsidian',  currentLevel >= 2);
+  show('resEmerald',   currentLevel >= 2);
+  show('resAmethyst',  currentLevel >= 2);
+  show('resGold',      currentLevel >= 2);
+  show('resHellStone', currentLevel >= 3);
+  show('resMagma',     currentLevel >= 3);
+}
+
+function showModal(id){ document.getElementById(id).classList.remove('hidden'); }
+function hideModal(id){ document.getElementById(id).classList.add('hidden'); }
+
+/* === Upgrade pick === */
+function updateUpgradeModal(){
+  const lvl = pick.level;
+  document.getElementById('lvlNum').textContent = lvl;
+  document.getElementById('spdNum').textContent = (1 + lvl*0.15).toFixed(2) + 'x';
+  const costBox = document.getElementById('costBox');
+  costBox.innerHTML = '';
+  const btn = document.getElementById('doUpgrade');
+  if(lvl >= MAXLVL){
+    costBox.innerHTML = '<div class="maxed">МАКСИМУМ</div>';
+    btn.disabled = true;
+    return;
+  }
+  const cost = costFor(lvl+1);
+  let ok = true;
+  for(const k in cost){
+    const has = Math.floor(inv[k]||0);
+    const good = has >= cost[k];
+    if(!good) ok = false;
+    costBox.innerHTML += `<div class="costRow ${good?'ok':'no'}">
+      <span>${cost[k]} ${RES_NAMES[k]||k}</span>
+      <span style="opacity:.6">(${has})</span>
+    </div>`;
+  }
+  btn.disabled = !ok;
+}
+document.getElementById('upBtn').addEventListener('click', () => {
+  updateUpgradeModal(); showModal('modal');
+});
+document.getElementById('closeModal').addEventListener('click', () => hideModal('modal'));
+document.getElementById('doUpgrade').addEventListener('click', () => {
+  if(pick.level >= MAXLVL) return;
+  const cost = costFor(pick.level+1);
+  if(!canAfford(cost)) return;
+  payCost(cost);
+  pick.level++;
+  playUpgradeSound();
+  updateUpgradeModal();
+  updateHUD();
+  saveGame();
+});
+
+/* === Speed === */
+function updateSpeedModal(){
+  document.getElementById('speedNum').textContent = (100 + currentSpeedBonus()) + '%';
+  document.getElementById('speedLvlNum').textContent = speedState.level;
+  document.getElementById('speedBonusNum').textContent = '+' + currentSpeedBonus() + '%';
+  const box = document.getElementById('speedCostBox');
+  box.innerHTML = '';
+  const btn = document.getElementById('doSpeedUpgrade');
+  if(speedState.level >= SPEED_UPGRADES.length){
+    box.innerHTML = '<div class="maxed">МАКСИМУМ</div>';
+    btn.disabled = true;
+    return;
+  }
+  const u = SPEED_UPGRADES[speedState.level];
+  const has = Math.floor(inv.coins||0);
+  const ok = has >= u.cost;
+  box.innerHTML = `<div class="costRow ${ok?'ok':'no'}">
+    <span>${u.cost} монет</span><span style="opacity:.6">(${has})</span>
+  </div><div style="font-size:13px;color:#a0e0a0">+${u.pct}% к скорости</div>`;
+  btn.disabled = !ok;
+}
+document.getElementById('speedBtn').addEventListener('click', () => { updateSpeedModal(); showModal('speedModal'); });
+document.getElementById('closeSpeed').addEventListener('click', () => hideModal('speedModal'));
+document.getElementById('doSpeedUpgrade').addEventListener('click', () => {
+  if(speedState.level >= SPEED_UPGRADES.length) return;
+  const u = SPEED_UPGRADES[speedState.level];
+  if((inv.coins||0) < u.cost) return;
+  inv.coins -= u.cost;
+  speedState.level++;
+  playUpgradeSound();
+  updateSpeedModal();
+  updateHUD();
+  saveGame();
+});
+
+/* === Pet === */
+function updatePetModal(){
+  document.getElementById('petLvlNum').textContent = petState.level;
+  document.getElementById('petBonusNum').textContent =
+    petState.level === 0 ? 'Нет' : `+${Math.round(getPetWalkBonus()*100)}% / +${Math.round(getPetMiningBonus()*100)}%`;
+  const box = document.getElementById('petCostBox');
+  box.innerHTML = '';
+  const btn = document.getElementById('doPetUpgrade');
+  if(petState.level >= PET_COSTS.length){
+    box.innerHTML = '<div class="maxed">МАКСИМУМ</div>';
+    btn.disabled = true;
+    return;
+  }
+  const cost = PET_COSTS[petState.level];
+  let ok = true;
+  for(const k in cost){
+    const has = Math.floor(inv[k]||0);
+    const good = has >= cost[k];
+    if(!good) ok = false;
+    box.innerHTML += `<div class="costRow ${good?'ok':'no'}">
+      <span>${cost[k]} ${RES_NAMES[k]||k}</span>
+      <span style="opacity:.6">(${has})</span>
+    </div>`;
+  }
+  btn.disabled = !ok;
+}
+document.getElementById('petBtn').addEventListener('click', () => { updatePetModal(); showModal('petModal'); });
+document.getElementById('closePet').addEventListener('click', () => hideModal('petModal'));
+document.getElementById('doPetUpgrade').addEventListener('click', () => {
+  if(petState.level >= PET_COSTS.length) return;
+  const cost = PET_COSTS[petState.level];
+  if(!canAfford(cost)) return;
+  payCost(cost);
+  petState.level++;
+  if(petState.level === 1){ petState.x = player.x; petState.y = player.y; }
+  playUpgradeSound();
+  updatePetModal();
+  updateHUD();
+  saveGame();
+});
+
+/* === NPC === */
+function openNPCQuest(key){
+  const quest = NPC_QUESTS[key];
+  if(!quest) return;
+  document.getElementById('npcTitle').textContent = quest.name;
+  document.getElementById('npcSub').textContent = questState[key] ? 'ВЫПОЛНЕНО' : 'ПРОСЬБА';
+  document.getElementById('npcDesc').textContent = quest.desc;
+  const box = document.getElementById('npcCostBox');
+  box.innerHTML = '';
+  const btn = document.getElementById('doNPCQuest');
+  if(questState[key]){
+    box.innerHTML = '<div class="maxed">СПАСИБО ЗА ПОМОЩЬ!</div>';
+    btn.disabled = true;
+    btn.textContent = 'СПАСИБО';
+    showModal('npcModal');
+    return;
+  }
+  let ok = true;
+  for(const k in quest.cost){
+    const has = Math.floor(inv[k]||0);
+    const good = has >= quest.cost[k];
+    if(!good) ok = false;
+    box.innerHTML += `<div class="costRow ${good?'ok':'no'}">
+      <span>${quest.cost[k]} ${RES_NAMES[k]||k}</span>
+      <span style="opacity:.6">(${has})</span>
+    </div>`;
+  }
+  btn.disabled = !ok;
+  btn.textContent = 'ПОМОЧЬ';
+  btn.onclick = () => {
+    if(questState[key]) return;
+    if(!canAfford(quest.cost)) return;
+    payCost(quest.cost);
+    for(const k in quest.reward) inv[k] = (inv[k]||0) + quest.reward[k];
+    questState[key] = true;
+    playUpgradeSound();
+    openNPCQuest(key);
+    updateHUD();
+    saveGame();
+  };
+  showModal('npcModal');
+}
+document.getElementById('closeNPC').addEventListener('click', () => hideModal('npcModal'));
+
+/* === Trade === */
+function openTradeModal(){
+  updateTradeModal();
+  showModal('tradeModal');
+}
+document.getElementById('closeTrade').addEventListener('click', () => hideModal('tradeModal'));
+
+function updateTradeModal(){
+  const container = document.getElementById('tradeRows');
+  container.innerHTML = '';
+  const order = getTradeOrder();
+  const all = [...order, 'gold', 'magma'];
+  const seen = new Set();
+  for(const res of all){
+    if(seen.has(res)) continue;
+    seen.add(res);
+    const amount = Math.floor(inv[res]||0);
+    const price = PRICES[res]||0;
+    if(price <= 0) continue;
+    const row = document.createElement('div');
+    row.className = 'tradeRow';
+    row.innerHTML = `
+      <span class="tName">${res}</span>
+      <span class="tOwned">${amount}</span>
+      <input type="range" class="sellSlider" min="0" max="${amount}" value="0" ${amount===0?'disabled':''}>
+      <span class="sellAmount">0</span>
+      <button class="sellBtn" ${amount===0?'disabled':''}>${price}💰</button>
+    `;
+    const slider = row.querySelector('.sellSlider');
+    const amtEl = row.querySelector('.sellAmount');
+    const btn = row.querySelector('.sellBtn');
+    slider.addEventListener('input', () => {
+      amtEl.textContent = slider.value;
+    });
+    btn.addEventListener('click', () => {
+      const qty = parseInt(slider.value) || 0;
+      if(qty <= 0) return;
+      let earned = qty * price;
+      if(inv.coinCharm) earned = Math.floor(earned * 1.25);
+      inv[res] -= qty;
+      inv.coins += earned;
+      playCoinSound();
+      spawnFloatText(player.x, player.y - 40, '+' + earned + ' 💰', '#f6e6a8');
+      updateHUD();
+      updateTradeModal();
+      saveGame();
+    });
+    container.appendChild(row);
+  }
+  document.getElementById('coinCount').textContent = Math.floor(inv.coins);
+}
+
+function sellAllResources(multiplier){
+  multiplier = multiplier || 1;
+  let totalCoins = 0;
+  const order = getTradeOrder();
+  const all = new Set([...order, 'gold', 'magma']);
+  for(const res of all){
+    const price = PRICES[res]||0;
+    const amount = Math.floor(inv[res]||0);
+    if(amount > 0 && price > 0){
+      let m = multiplier;
+      if(inv.coinCharm) m *= 1.25;
+      totalCoins += amount * price * m;
+      inv[res] = 0;
+    }
+  }
+  totalCoins = Math.floor(totalCoins);
+  if(totalCoins > 0){
     inv.coins += totalCoins;
     playCoinSound();
-    spawnScreenText('+'+totalCoins+' монет', '#f6e6a8', 30);
+    spawnScreenText('+' + totalCoins + ' монет', '#f6e6a8', 30);
     updateHUD();
+    updateTradeModal();
     saveGame();
   } else {
     spawnScreenText('Нет ресурсов для продажи', '#e8b0b0', 24);
   }
 }
-
-document.getElementById('sellAllBtn').addEventListener('click', ()=>{
-  sellAllResources(1);
+document.getElementById('sellAllBtn').addEventListener('click', () => sellAllResources(1));
+document.getElementById('sellAllX3Btn').addEventListener('click', async () => {
+  if(!vkBridgeReady){
+    alert('Реклама доступна только в VK Games');
+    return;
+  }
+  try {
+    const check = await vkBridge.send('VKWebAppCheckNativeAds', { ad_format:'reward' });
+    if(!check.result){ alert('Реклама временно недоступна'); return; }
+    const show = await vkBridge.send('VKWebAppShowNativeAds', { ad_format:'reward' });
+    if(show.result){ sellAllResources(3); }
+    else alert('Реклама не была просмотрена');
+  } catch(e){
+    console.error(e);
+    alert('Ошибка показа рекламы');
+  }
 });
 
-// ===== ИНИЦИАЛИЗАЦИЯ =====
-resize();
-loadGame();
-updateHUDVisibility();
-updateHUD();
+/* === Shop === */
+function openShopModal(){
+  updateShopModal();
+  showModal('shopModal');
+}
+document.getElementById('closeShop').addEventListener('click', () => hideModal('shopModal'));
+function updateShopModal(){
+  const container = document.getElementById('shopRows');
+  container.innerHTML = '';
+  for(const item of SHOPS){
+    const owned = !!inv[item.id];
+    const div = document.createElement('div');
+    div.className = 'shopItem' + (owned ? ' owned' : '');
+    let costHTML = '';
+    let ok = true;
+    for(const k in item.cost){
+      const has = Math.floor(inv[k]||0);
+      const good = has >= item.cost[k];
+      if(!good) ok = false;
+      costHTML += `<span class="${good?'ok':'no'}">${item.cost[k]} ${RES_NAMES[k]||k} (${has})</span>`;
+    }
+    div.innerHTML = `
+      <h3>${item.name}</h3>
+      <p>${item.desc}</p>
+      <div class="shopCost">${costHTML}</div>
+      <button class="sellBtn" style="margin-top:8px;width:100%" ${owned||!ok?'disabled':''}>
+        ${owned ? 'КУПЛЕНО' : 'КУПИТЬ'}
+      </button>
+    `;
+    const btn = div.querySelector('button');
+    btn.addEventListener('click', () => {
+      if(inv[item.id]) return;
+      if(!canAfford(item.cost)) return;
+      payCost(item.cost);
+      inv[item.id] = 1;
+      playUpgradeSound();
+      updateShopModal();
+      updateHUD();
+      saveGame();
+    });
+    container.appendChild(div);
+  }
+}
 
-// Звук
+/* === Artifacts === */
+document.getElementById('artifactsBtn').addEventListener('click', () => {
+  const container = document.getElementById('artifactsRows');
+  container.innerHTML = '';
+  let any = false;
+  for(const item of SHOPS){
+    if(inv[item.id]){
+      any = true;
+      const div = document.createElement('div');
+      div.className = 'artRow';
+      div.innerHTML = `<h3>${item.name}</h3><div style="color:#c8c8c8">${item.desc}</div>`;
+      container.appendChild(div);
+    }
+  }
+  if(!any) container.innerHTML = '<div style="color:#888;padding:20px">Пока нет артефактов.<br>Купите в лавке!</div>';
+  showModal('artifactsModal');
+});
+document.getElementById('closeArtifacts').addEventListener('click', () => hideModal('artifactsModal'));
+
+/* =========================================================
+   DRAWING
+   ========================================================= */
+function drawGround(){
+  const bg = ['#4a6a3a', '#2a2a2a', '#1e1e1e', '#2a0e05'][currentLevel];
+  ctx.fillStyle = bg;
+  const x0 = cam.x - W/2 - 100, y0 = cam.y - H/2 - 100;
+  ctx.fillRect(x0, y0, W + 200, H + 200);
+
+  // Простой текстурный паттерн
+  const seed = currentLevel * 7777;
+  const rng = mulberry32(seed);
+  const patchColors = [
+    ['rgba(80,110,60,0.25)','rgba(60,90,50,0.25)'],
+    ['rgba(50,50,50,0.3)','rgba(30,30,30,0.3)'],
+    ['rgba(40,40,40,0.3)','rgba(20,20,20,0.3)'],
+    ['rgba(80,30,15,0.3)','rgba(60,20,10,0.3)']
+  ][currentLevel];
+
+  const tileSize = 120;
+  const startX = Math.floor((cam.x - W/2)/tileSize)*tileSize;
+  const startY = Math.floor((cam.y - H/2)/tileSize)*tileSize;
+  for(let tx = startX; tx < cam.x + W/2; tx += tileSize){
+    for(let ty = startY; ty < cam.y + H/2; ty += tileSize){
+      const r2 = mulberry32((tx*31 + ty*17 + seed) >>> 0);
+      const idx = Math.floor(r2()*patchColors.length);
+      ctx.fillStyle = patchColors[idx];
+      const pr = 15 + r2()*30;
+      ctx.beginPath();
+      ctx.arc(tx + r2()*tileSize, ty + r2()*tileSize, pr, 0, Math.PI*2);
+      ctx.fill();
+    }
+  }
+}
+
+function drawDecor(){
+  // Простые декорации
+  if(currentLevel === 0){
+    // Травинки
+    const rng = mulberry32(555);
+    for(let i=0;i<300;i++){
+      const x = rng()*world.w;
+      const y = rng()*world.h;
+      if(x < cam.x - W/2 - 50 || x > cam.x + W/2 + 50) continue;
+      if(y < cam.y - H/2 - 50 || y > cam.y + H/2 + 50) continue;
+      ctx.strokeStyle = 'rgba(100,160,80,0.7)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x - 2, y - 6);
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + 2, y - 5);
+      ctx.stroke();
+    }
+  } else if(currentLevel === 3){
+    // Угольки
+    const rng = mulberry32(666);
+    for(let i=0;i<200;i++){
+      const x = rng()*world.w;
+      const y = rng()*world.h;
+      if(x < cam.x - W/2 - 50 || x > cam.x + W/2 + 50) continue;
+      if(y < cam.y - H/2 - 50 || y > cam.y + H/2 + 50) continue;
+      ctx.fillStyle = 'rgba(255,120,40,' + (0.3 + rng()*0.4) + ')';
+      ctx.beginPath();
+      ctx.arc(x, y, 1 + rng()*2, 0, Math.PI*2);
+      ctx.fill();
+    }
+  }
+}
+
+function drawWall(){
+  // Рамка вокруг мира
+  ctx.strokeStyle = ['#2a1a0a','#0a0a0a','#080808','#3a0a00'][currentLevel];
+  ctx.lineWidth = 80;
+  ctx.strokeRect(0, 0, world.w, world.h);
+}
+
+function drawChest(c){
+  ctx.save();
+  ctx.translate(c.x, c.y);
+  ctx.fillStyle = 'rgba(0,0,0,0.2)';
+  ctx.beginPath(); ctx.ellipse(0, 14, 22, 8, 0, 0, Math.PI*2); ctx.fill();
+
+  // Корпус
+  ctx.fillStyle = '#6a4a2a';
+  ctx.fillRect(-20, -8, 40, 22);
+  ctx.strokeStyle = '#3a2a1a'; ctx.lineWidth = 2.5; ctx.strokeRect(-20, -8, 40, 22);
+  // Полоски
+  ctx.strokeStyle = '#8a6a4a'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(-20, 0); ctx.lineTo(20, 0); ctx.stroke();
+
+  // Замок
+  ctx.fillStyle = c.opened ? '#555' : '#d4af37';
+  ctx.fillRect(-4, 2, 8, 6);
+  ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 1; ctx.strokeRect(-4, 2, 8, 6);
+
+  // Крышка
+  if(c.opened){
+    const a = -c.lidOpen * Math.PI * 0.7;
+    ctx.save();
+    ctx.translate(0, -8);
+    ctx.rotate(a);
+    ctx.fillStyle = '#7a5a3a';
+    ctx.fillRect(-20, -12, 40, 12);
+    ctx.strokeStyle = '#3a2a1a'; ctx.lineWidth = 2.5; ctx.strokeRect(-20, -12, 40, 12);
+    // Внутри — блеск
+    if(c.lidOpen > 0.6){
+      ctx.fillStyle = 'rgba(255,230,150,' + (0.3 + 0.3*Math.sin(performance.now()/300)) + ')';
+      ctx.beginPath(); ctx.arc(0, -4, 6, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.restore();
+  } else {
+    ctx.fillStyle = '#7a5a3a';
+    ctx.fillRect(-20, -12, 40, 6);
+    ctx.strokeStyle = '#3a2a1a'; ctx.lineWidth = 2.5; ctx.strokeRect(-20, -12, 40, 6);
+  }
+  ctx.restore();
+}
+
+function drawRock(r){
+  if(r.dead){
+    if(r.debris){
+      const bc = getRockBaseColors(r.type, r.isBoss ? r.bossTier : 0);
+      for(const d of r.debris){
+        ctx.save(); ctx.translate(r.x + d.x, r.y + d.y); ctx.rotate(d.rot);
+        ctx.globalAlpha = Math.max(0, 1 - r.deadTime/1.5);
+        ctx.beginPath(); ctx.ellipse(0, 0, d.size, d.size*0.7, 0, 0, Math.PI*2);
+        ctx.fillStyle = bc.dark || bc.base; ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,0.55)'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+    }
+    return;
+  }
+  const def = ROCK_DEF[r.type] || ROCK_DEF.stone;
+  const bc = getRockBaseColors(r.type, r.isBoss ? r.bossTier : 0);
+  const req = getRockReqLvl(r);
+  const locked = req > pick.level;
+  const shakeX = r.shake > 0 ? Math.sin(performance.now()/16)*r.shake*3 : 0;
+
+  if(RARE_TYPES.includes(r.type) && !locked){
+    const pulse = 0.5 + 0.5*Math.sin(performance.now()/600 + r.glint);
+    ctx.save();
+    ctx.translate(r.x + shakeX, r.y);
+    ctx.globalAlpha = 0.15 + 0.18*pulse;
+    const gc = hitColor(r.type);
+    const grad = ctx.createRadialGradient(0, 0, r.r*0.5, 0, 0, r.r*1.5);
+    grad.addColorStop(0, gc);
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath(); ctx.arc(0, 0, r.r*1.5, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+
+  ctx.save();
+  ctx.translate(r.x + shakeX, r.y);
+
+  if(r.isBoss){
+    const pulse = 0.5 + 0.5*Math.sin(performance.now()/350);
+    ctx.save(); ctx.globalAlpha = 0.2 + 0.2*pulse;
+    const gg = ctx.createRadialGradient(0, 0, r.r*0.3, 0, 0, r.r*1.6);
+    gg.addColorStop(0, r.bossTier === 2 ? 'rgba(180,100,255,0.8)'
+                     : r.bossTier === 3 ? 'rgba(255,80,20,0.8)'
+                     : 'rgba(255,200,100,0.8)');
+    gg.addColorStop(1, 'rgba(255,200,100,0)');
+    ctx.fillStyle = gg;
+    ctx.beginPath(); ctx.arc(0, 0, r.r*1.6, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+
+  // Тень
+  ctx.fillStyle = 'rgba(0,0,0,0.10)';
+  ctx.beginPath(); ctx.ellipse(0, r.r*0.52, r.r*0.98, r.r*0.34, 0, 0, Math.PI*2); ctx.fill();
+
+  // Форма
+  const s = r.shape;
+  ctx.beginPath(); ctx.moveTo(s[0][0], s[0][1]);
+  for(let i=1;i<s.length;i++) ctx.lineTo(s[i][0], s[i][1]);
+  ctx.closePath();
+  const grd = ctx.createLinearGradient(-r.r*0.7, -r.r*0.7, r.r*0.7, r.r*0.7);
+  grd.addColorStop(0, bc.light);
+  grd.addColorStop(0.55, bc.base);
+  grd.addColorStop(1, bc.dark);
+  ctx.fillStyle = grd; ctx.fill();
+
+  // Блик
+  ctx.save(); ctx.clip();
+  const hl = ctx.createRadialGradient(-r.r*0.32, -r.r*0.5, 1, -r.r*0.32, -r.r*0.5, r.r*0.72);
+  hl.addColorStop(0, 'rgba(255,255,255,0.22)');
+  hl.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = hl; ctx.fillRect(-r.r*1.3, -r.r*1.3, r.r*2.6, r.r*2.6);
+  ctx.restore();
+
+  // Обводка
+  ctx.beginPath(); ctx.moveTo(s[0][0], s[0][1]);
+  for(let i=1;i<s.length;i++) ctx.lineTo(s[i][0], s[i][1]);
+  ctx.closePath();
+  ctx.strokeStyle = 'rgba(30,30,30,0.55)'; ctx.lineWidth = 3.5; ctx.lineJoin = 'round'; ctx.stroke();
+  ctx.strokeStyle = '#1e1e1e'; ctx.lineWidth = 2; ctx.stroke();
+
+  // Спец-точки (кристаллы)
+  if(def.dot){
+    if(r.specStyle === 'star'){
+      for(const sp of r.specs){
+        ctx.save(); ctx.translate(sp.x, sp.y);
+        const s2 = sp.s;
+        ctx.beginPath();
+        ctx.moveTo(0, -s2); ctx.quadraticCurveTo(0, 0, s2, 0);
+        ctx.quadraticCurveTo(0, 0, 0, s2); ctx.quadraticCurveTo(0, 0, -s2, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -s2); ctx.closePath();
+        ctx.fillStyle = def.dot; ctx.fill();
+        ctx.strokeStyle = 'rgba(120,160,180,0.55)'; ctx.lineWidth = 0.8; ctx.stroke();
+        ctx.restore();
+      }
+    } else {
+      for(const sp of r.specs){
+        ctx.save(); ctx.translate(sp.x, sp.y); ctx.rotate(sp.rot);
+        ctx.beginPath();
+        ctx.moveTo(-sp.s, -sp.s*0.8); ctx.lineTo(sp.s*0.9, -sp.s);
+        ctx.lineTo(sp.s, sp.s*0.8); ctx.lineTo(-sp.s*0.9, sp.s);
+        ctx.closePath();
+        ctx.fillStyle = def.dot; ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 0.8; ctx.stroke();
+        ctx.restore();
+      }
+    }
+    if(RARE_TYPES.includes(r.type)){
+      r.glint += 0.02;
+      const gx = Math.cos(r.glint)*r.r*0.32;
+      const gy = Math.sin(r.glint*0.7)*r.r*0.22 - r.r*0.15;
+      const gAlpha = 0.25 + 0.2*Math.sin(r.glint*1.7);
+      ctx.globalAlpha = Math.max(0, gAlpha);
+      const gg = ctx.createRadialGradient(gx, gy, 0, gx, gy, r.r*0.28);
+      let glc = 'rgba(255,255,255,0)';
+      if(r.type === 'ruby') glc = 'rgba(255,180,180,0.9)';
+      else if(r.type === 'diamond') glc = 'rgba(240,250,255,0.95)';
+      else if(r.type === 'sapphire') glc = 'rgba(180,200,255,0.9)';
+      else if(r.type === 'emerald') glc = 'rgba(180,255,200,0.9)';
+      else if(r.type === 'golden' || r.type === 'gold') glc = 'rgba(255,240,150,0.95)';
+      else if(r.type === 'obsidian') glc = 'rgba(180,100,255,0.9)';
+      else if(r.type === 'amethyst') glc = 'rgba(220,160,255,0.95)';
+      else if(r.type === 'magma') glc = 'rgba(255,140,80,0.95)';
+      gg.addColorStop(0, glc);
+      gg.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = gg;
+      ctx.beginPath(); ctx.arc(gx, gy, r.r*0.28, 0, Math.PI*2); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  // Трещины при повреждении
+  const crackCount = Math.floor((1 - r.hp/r.maxHp)*4.99);
+  if(crackCount > 0){
+    ctx.strokeStyle = 'rgba(20,20,20,0.75)'; ctx.lineWidth = 1.8; ctx.lineCap = 'round';
+    for(let i=0;i<crackCount;i++){
+      const seg = r.cracks[i];
+      if(!seg) continue;
+      ctx.beginPath(); ctx.moveTo(seg[0][0], seg[0][1]);
+      for(let j=1;j<seg.length;j++) ctx.lineTo(seg[j][0], seg[j][1]);
+      ctx.stroke();
+    }
+  }
+
+  // Вспышка
+  if(r.flash > 0){
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = 'rgba(255,255,255,' + (r.flash*0.28) + ')';
+    ctx.beginPath(); ctx.moveTo(s[0][0], s[0][1]);
+    for(let i=1;i<s.length;i++) ctx.lineTo(s[i][0], s[i][1]);
+    ctx.closePath(); ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  // Замок
+  if(locked){
+    ctx.globalAlpha = 0.55;
+    ctx.beginPath(); ctx.arc(0, -r.r*0.55, 9, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(20,20,20,0.85)'; ctx.fill();
+    ctx.strokeStyle = '#e8b0b0'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#e8b0b0'; ctx.font = 'bold 10px Georgia, serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('🔒', 0, -r.r*0.55 + 1);
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+}
+
+function armAngle(){
+  if(swingTimer > 0){
+    const t = 1 - swingTimer/SWING_DURATION;
+    return -0.6 + t*2.0;
+  }
+  return -0.15;
+}
+
+function drawPlayer(){
+  const px = player.x, py = player.y;
+  const bob = player.moving ? Math.sin(player.walkPhase)*2 : 0;
+  const legSwing = player.moving ? Math.sin(player.walkPhase)*8 : 0;
+  ctx.save();
+  ctx.translate(px, py + bob);
+  ctx.fillStyle = 'rgba(0,0,0,0.25)';
+  ctx.beginPath(); ctx.ellipse(0, 14, 16, 8, 0, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#3a2a1a'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-5, 4); ctx.lineTo(-5 + legSwing*0.6, 18);
+  ctx.moveTo(5, 4);  ctx.lineTo(5 - legSwing*0.6, 18);
+  ctx.stroke();
+  ctx.fillStyle = '#5a4a3a';
+  ctx.beginPath(); ctx.ellipse(0, 0, 12, 16, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#e8c8a0';
+  ctx.beginPath(); ctx.arc(0, -16, 10, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#2a1a0a';
+  ctx.beginPath(); ctx.arc(0, -20, 9, Math.PI, 0); ctx.fill();
+  ctx.fillStyle = '#1a1a1a';
+  ctx.beginPath(); ctx.arc(-3 + player.face*2, -16, 1.8, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(4 + player.face*2, -16, 1.8, 0, Math.PI*2); ctx.fill();
+  // Кирка
+  ctx.save();
+  ctx.translate(player.face*14, -2);
+  ctx.rotate(player.face*armAngle());
+  ctx.strokeStyle = '#6a4a2a'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 26); ctx.stroke();
+  ctx.fillStyle = '#8a8a8a';
+  ctx.beginPath(); ctx.moveTo(-8, 4); ctx.lineTo(8, 4); ctx.lineTo(0, -6); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#5a5a5a'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.restore();
+  ctx.restore();
+}
+
+function drawPet(){
+  if(petState.level <= 0) return;
+  ctx.save(); ctx.translate(petState.x, petState.y);
+  ctx.fillStyle = 'rgba(0,0,0,0.2)';
+  ctx.beginPath(); ctx.ellipse(0, 8, 12, 6, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#6a5a4a';
+  ctx.beginPath(); ctx.ellipse(0, 0, 12, 10, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#5a4a3a';
+  ctx.beginPath(); ctx.ellipse(0, -6, 8, 7, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#1a1a1a';
+  ctx.beginPath(); ctx.arc(-3, -7, 1.5, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(3, -7, 1.5, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#e8a0a0';
+  ctx.beginPath(); ctx.arc(0, -4, 2, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+
+function drawPortal(){
+  if(currentLevel > 1) return;
+  ctx.save(); ctx.translate(portal.x, portal.y);
+  const pulse = 0.8 + 0.2*Math.sin(performance.now()/400);
+  ctx.fillStyle = 'rgba(0,0,0,0.3)';
+  ctx.beginPath(); ctx.ellipse(0, 20, 40, 15, 0, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#6a5a4a'; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.ellipse(0, 0, 34, 22, 0, 0, Math.PI*2); ctx.stroke();
+  ctx.fillStyle = 'rgba(20,10,5,0.9)';
+  ctx.beginPath(); ctx.ellipse(0, 0, 30, 18, 0, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#5a4a3a'; ctx.lineWidth = 3;
+  for(let i=0;i<4;i++){
+    const yy = 4 + i*6;
+    ctx.beginPath(); ctx.moveTo(-10 - i*2, yy); ctx.lineTo(10 + i*2, yy); ctx.stroke();
+  }
+  ctx.fillStyle = `rgba(200,180,140,${0.4*pulse})`;
+  ctx.beginPath(); ctx.ellipse(0, -10, 20, 8, 0, 0, Math.PI*2); ctx.fill();
+  // Подпись
+  ctx.fillStyle = '#e8e8e8';
+  ctx.font = 'bold 12px Georgia';
+  ctx.textAlign = 'center';
+  ctx.fillText(currentLevel === 0 ? '↓ В ПЕЩЕРУ' : '↑ НАРУЖУ', 0, -50);
+  ctx.restore();
+}
+
+function drawHatch(){
+  if(currentLevel === 0) return;
+  ctx.save(); ctx.translate(hatch.x, hatch.y);
+  ctx.fillStyle = 'rgba(0,0,0,0.25)';
+  ctx.beginPath(); ctx.ellipse(0, 16, 38, 14, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#6a4a2a';
+  ctx.fillRect(-30, -12, 60, 24);
+  ctx.strokeStyle = '#3a2a1a'; ctx.lineWidth = 3; ctx.strokeRect(-30, -12, 60, 24);
+  ctx.strokeStyle = '#4a3a2a'; ctx.lineWidth = 2;
+  for(let i=-20;i<=20;i+=10){
+    ctx.beginPath(); ctx.moveTo(i, -12); ctx.lineTo(i, 12); ctx.stroke();
+  }
+  ctx.fillStyle = '#8a6a4a';
+  ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI*2); ctx.fill();
+  // Подпись
+  ctx.fillStyle = '#e8e8e8';
+  ctx.font = 'bold 12px Georgia';
+  ctx.textAlign = 'center';
+  const label = currentLevel === 1 ? '↓ В ШАХТУ' :
+                currentLevel === 2 ? '↑ В ПЕЩЕРУ' : '↑ В ШАХТУ';
+  ctx.fillText(label, 0, -40);
+  ctx.restore();
+}
+
+function drawCrack(){
+  if(currentLevel !== 2) return;
+  ctx.save(); ctx.translate(crack.x, crack.y);
+  const pulse = 0.7 + 0.3*Math.sin(performance.now()/300);
+  ctx.fillStyle = 'rgba(0,0,0,0.3)';
+  ctx.beginPath(); ctx.ellipse(0, 18, 42, 16, 0, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#3a1a0a'; ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(-30, 10); ctx.quadraticCurveTo(-10, -5, 0, -25);
+  ctx.quadraticCurveTo(10, -5, 30, 10);
+  ctx.stroke();
+  ctx.fillStyle = `rgba(255,100,20,${0.4*pulse})`;
+  ctx.beginPath(); ctx.ellipse(0, -8, 18, 10, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = `rgba(255,200,100,${0.6*pulse})`;
+  ctx.beginPath(); ctx.arc(0, -12, 6, 0, Math.PI*2); ctx.fill();
+  // Подпись
+  ctx.fillStyle = '#ffb070';
+  ctx.font = 'bold 12px Georgia';
+  ctx.textAlign = 'center';
+  ctx.fillText('✨ В АД', 0, -50);
+  ctx.restore();
+}
+
+function drawMerchant(){
+  ctx.save(); ctx.translate(merchant.x, merchant.y);
+  ctx.fillStyle = 'rgba(0,0,0,0.2)';
+  ctx.beginPath(); ctx.ellipse(0, 16, 18, 8, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#7a5a3a';
+  ctx.beginPath(); ctx.ellipse(0, 0, 14, 18, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#e8c8a0';
+  ctx.beginPath(); ctx.arc(0, -18, 10, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#4a3a2a';
+  ctx.beginPath(); ctx.arc(0, -22, 9, Math.PI, 0); ctx.fill();
+  ctx.fillStyle = '#1a1a1a';
+  ctx.beginPath(); ctx.arc(-3, -18, 1.5, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(3, -18, 1.5, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#8a7a5a';
+  ctx.beginPath(); ctx.ellipse(16, 6, 10, 12, 0.3, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#5a4a3a'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#e8e8e8';
+  ctx.font = 'bold 12px Georgia';
+  ctx.textAlign = 'center';
+  ctx.fillText('СКУПЩИК', 0, -40);
+  ctx.restore();
+}
+
+function drawShop(){
+  ctx.save(); ctx.translate(amuletShop.x, amuletShop.y);
+  ctx.fillStyle = 'rgba(0,0,0,0.2)';
+  ctx.beginPath(); ctx.ellipse(0, 16, 26, 10, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#6a4a2a';
+  ctx.fillRect(-22, -10, 44, 22);
+  ctx.strokeStyle = '#3a2a1a'; ctx.lineWidth = 3; ctx.strokeRect(-22, -10, 44, 22);
+  ctx.fillStyle = '#8a6a4a';
+  ctx.beginPath(); ctx.moveTo(-22, -10); ctx.lineTo(0, -26); ctx.lineTo(22, -10); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#5a3a1a'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#d4af37';
+  ctx.beginPath(); ctx.arc(0, 4, 6, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#8a6a08'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = '#e8e8e8';
+  ctx.font = 'bold 12px Georgia';
+  ctx.textAlign = 'center';
+  ctx.fillText('ЛАВКА', 0, -40);
+  ctx.restore();
+}
+
+function drawNPC(npc, color, darkColor){
+  if(currentLevel === 0 && npc !== oldMan) return;
+  if(currentLevel === 1 && npc !== chiefMiner) return;
+  if(currentLevel === 2 && npc !== hermit) return;
+  if(currentLevel === 3 && npc !== fireMan) return;
+  ctx.save(); ctx.translate(npc.x, npc.y);
+  ctx.fillStyle = 'rgba(0,0,0,0.2)';
+  ctx.beginPath(); ctx.ellipse(0, 16, 14, 7, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = darkColor;
+  ctx.beginPath(); ctx.ellipse(0, 2, 12, 16, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#e8c8a0';
+  ctx.beginPath(); ctx.arc(0, -16, 9, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = color;
+  ctx.beginPath(); ctx.arc(0, -20, 8, Math.PI, 0); ctx.fill();
+  ctx.fillStyle = '#1a1a1a';
+  ctx.beginPath(); ctx.arc(-3, -16, 1.5, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(3, -16, 1.5, 0, Math.PI*2); ctx.fill();
+  // Имя над головой
+  const names = {oldMan:'СТАРИК', chiefMiner:'БРИГАДИР', hermit:'ОТШЕЛЬНИК', fireMan:'ОГНЕННЫЙ'};
+  const name = npc === oldMan ? 'СТАРИК' : npc === chiefMiner ? 'БРИГАДИР' : npc === hermit ? 'ОТШЕЛЬНИК' : 'ОГНЕННЫЙ';
+  ctx.fillStyle = questState[npc === oldMan ? 'oldMan' : npc === chiefMiner ? 'chiefMiner' : npc === hermit ? 'hermit' : 'fireMan'] ? '#90e090' : '#e8d090';
+  ctx.font = 'bold 12px Georgia';
+  ctx.textAlign = 'center';
+  ctx.fillText(name, 0, -40);
+  ctx.restore();
+}
+
+function drawTorches(){
+  // Факелы на стенах (декоративно)
+  if(currentLevel === 0) return;
+  const positions = currentLevel === 1 ? [
+    [200, 200], [world.w-200, 200], [200, world.h-200], [world.w-200, world.h-200]
+  ] : currentLevel === 2 ? [
+    [300, 300], [world.w-300, 300], [300, world.h-300], [world.w-300, world.h-300]
+  ] : [
+    [250, 250], [world.w-250, 250], [250, world.h-250], [world.w-250, world.h-250]
+  ];
+  for(const [x, y] of positions){
+    const flick = 0.8 + 0.2*Math.sin(performance.now()/100 + x);
+    ctx.save(); ctx.translate(x, y);
+    ctx.strokeStyle = '#5a3a1a'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(0, 4); ctx.lineTo(0, -12); ctx.stroke();
+    ctx.fillStyle = '#ff8020';
+    ctx.beginPath(); ctx.ellipse(0, -14, 6*flick, 10*flick, 0, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#ffcc40';
+    ctx.beginPath(); ctx.ellipse(0, -16, 3*flick, 6*flick, 0, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+}
+
+function drawParticles(){
+  for(const p of particles){
+    const a = Math.max(0, p.life/p.maxLife);
+    ctx.globalAlpha = a;
+    ctx.fillStyle = p.color;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+    ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+    ctx.restore();
+  }
+  ctx.globalAlpha = 1;
+}
+function drawFloatTexts(){
+  for(const f of floatTexts){
+    const a = Math.max(0, f.life/f.maxLife);
+    ctx.globalAlpha = a;
+    ctx.fillStyle = f.color;
+    ctx.font = 'bold 16px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.strokeStyle = 'rgba(0,0,0,0.7)';
+    ctx.lineWidth = 3;
+    ctx.strokeText(f.text, f.x, f.y);
+    ctx.fillText(f.text, f.x, f.y);
+  }
+  ctx.globalAlpha = 1;
+}
+function drawScreenTexts(){
+  for(const s of screenTexts){
+    const a = Math.max(0, s.life/s.maxLife);
+    ctx.globalAlpha = a;
+    ctx.fillStyle = s.color;
+    ctx.font = `bold ${s.size}px Georgia, serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.strokeStyle = 'rgba(0,0,0,0.8)';
+    ctx.lineWidth = 4;
+    ctx.strokeText(s.text, W/2, H/2 - 60);
+    ctx.fillText(s.text, W/2, H/2 - 60);
+  }
+  ctx.globalAlpha = 1;
+}
+function drawFootprints(){
+  for(const f of footprints){
+    ctx.save();
+    ctx.globalAlpha = (f.life/f.maxLife)*0.4;
+    ctx.translate(f.x, f.y); ctx.rotate(f.rot);
+    ctx.fillStyle = '#3a2a1a';
+    ctx.beginPath(); ctx.ellipse(0, 0, 5, 3, 0, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+}
+function drawLighting(){
+  if(currentLevel === 0) return;
+  const darkness = currentLevel === 1 ? 0.35 : currentLevel === 2 ? 0.55 : 0.65;
+  ctx.fillStyle = `rgba(0,0,0,${darkness})`;
+  ctx.fillRect(0, 0, W, H);
+}
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+function render(){
+  ctx.clearRect(0, 0, W, H);
+  const shakeX = cameraShake > 0 ? (Math.random()-0.5)*cameraShake : 0;
+  const shakeY = cameraShake > 0 ? (Math.random()-0.5)*cameraShake : 0;
+  ctx.save();
+  ctx.translate(W/2 - cam.x + shakeX, H/2 - cam.y + shakeY);
+
+  drawGround();
+  drawDecor();
+  drawWall();
+
+  drawPortal(); drawHatch(); drawCrack();
+  drawTorches();
+  for(const c of chests) drawChest(c);
+
+  // Сортировка по y для глубины
+  const drawables = [];
+  for(const r of rocks) drawables.push({ y: r.y, fn: () => drawRock(r) });
+  drawables.push({ y: player.y, fn: drawPlayer });
+  if(petState.level > 0) drawables.push({ y: petState.y, fn: drawPet });
+  drawables.push({ y: merchant.y, fn: drawMerchant });
+  drawables.push({ y: amuletShop.y, fn: drawShop });
+  if(currentLevel === 0) drawables.push({ y: oldMan.y, fn: () => drawNPC(oldMan, '#8a8a7a', '#4a4a3a') });
+  if(currentLevel === 1) drawables.push({ y: chiefMiner.y, fn: () => drawNPC(chiefMiner, '#6a5a4a', '#2a2a2a') });
+  if(currentLevel === 2) drawables.push({ y: hermit.y, fn: () => drawNPC(hermit, '#5a5a6a', '#2a2a3a') });
+  if(currentLevel === 3) drawables.push({ y: fireMan.y, fn: () => drawNPC(fireMan, '#8a3a2a', '#4a1a0a') });
+  drawables.sort((a,b) => a.y - b.y);
+  for(const d of drawables) d.fn();
+
+  drawParticles();
+  drawFloatTexts();
+  drawFootprints();
+
+  ctx.restore();
+
+  drawLighting();
+  drawScreenTexts();
+
+  if(transition.alpha > 0){
+    ctx.fillStyle = `rgba(0,0,0,${transition.alpha})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+}
+
+/* =========================================================
+   GAME LOOP
+   ========================================================= */
+let started = false, paused = false;
+let lastTime = performance.now();
+function gameLoop(now){
+  const dt = Math.min(0.05, (now - lastTime)/1000);
+  lastTime = now;
+  if(started && !paused) update(dt);
+  render();
+  requestAnimationFrame(gameLoop);
+}
+requestAnimationFrame(gameLoop);
+
+/* =========================================================
+   SAVE / LOAD
+   ========================================================= */
+async function vkSaveGame(data){
+  if(!vkBridgeReady) return false;
+  try {
+    await vkBridge.send('VKWebAppStorageSet', {
+      key: 'stoneAgeSave',
+      value: JSON.stringify(data)
+    });
+    return true;
+  } catch(e){
+    console.warn('VK save failed:', e);
+    return false;
+  }
+}
+async function vkLoadGame(){
+  if(!vkBridgeReady) return null;
+  try {
+    const res = await vkBridge.send('VKWebAppStorageGet', { keys:['stoneAgeSave'] });
+    if(res.keys && res.keys[0] && res.keys[0].value){
+      return JSON.parse(res.keys[0].value);
+    }
+  } catch(e){
+    console.warn('VK load failed:', e);
+  }
+  return null;
+}
+
+async function saveGame(){
+  if(!ENABLE_SAVE) return;
+  const data = {
+    inv, pickLevel: pick.level, speedLevel: speedState.level,
+    petLevel: petState.level, currentLevel,
+    x: player.x, y: player.y,
+    questState
+  };
+  const ok = await vkSaveGame(data);
+  if(!ok){
+    try { localStorage.setItem('stoneAgeSave', JSON.stringify(data)); } catch(e){}
+  }
+}
+
+async function loadGame(){
+  if(!ENABLE_SAVE) return;
+  let data = await vkLoadGame();
+  if(!data){
+    try {
+      const raw = localStorage.getItem('stoneAgeSave');
+      if(raw) data = JSON.parse(raw);
+    } catch(e){}
+  }
+  if(!data) return;
+  try {
+    Object.assign(inv, data.inv || {});
+    pick.level = data.pickLevel || 1;
+    speedState.level = data.speedLevel || 0;
+    petState.level = data.petLevel || 0;
+    currentLevel = data.currentLevel || 0;
+    player.x = data.x || world.w/2;
+    player.y = data.y || world.h/2;
+    if(data.questState) Object.assign(questState, data.questState);
+    cam.x = player.x; cam.y = player.y;
+    petState.x = player.x; petState.y = player.y;
+    loadLevelResources();
+    updateHUDVisibility();
+    updateHUD();
+  } catch(e){
+    console.error('Ошибка загрузки:', e);
+  }
+}
+
+/* =========================================================
+   START / INIT
+   ========================================================= */
+document.getElementById('startOverlay').addEventListener('click', async () => {
+  initAudio();
+  await loadGame();
+  document.getElementById('startOverlay').classList.add('hidden');
+  started = true;
+});
+
 document.getElementById('muteBtn').addEventListener('click', toggleMute);
 
+resize();
+generateSurfaceRocks();
+loadLevelResources();
+updateHUDVisibility();
+updateHUD();
 </script>
 </body>
 </html>
